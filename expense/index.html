@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Expense: free expense tracker that reads your receipts, in Arabic and English</title>
+<meta name="description" content="Quantum Expense is a free expense and budget tracker for Android: expenses and income, budgets, bills on any schedule, unlimited accounts, debts, reports, PDF and Excel export and backup, with a receipt reader that works on the phone with no internet, in Arabic and English.">
+<meta property="og:title" content="Quantum Expense: expense tracker that reads your receipts">
+<meta property="og:description" content="Snap a receipt and the expense fills itself in, on the phone and offline. Budgets, bills, accounts, debts and reports, all free, in Arabic and English.">
+<meta property="og:image" content="https://quantum-billing-company.github.io/public/expense/icon.png">
+<meta name="theme-color" content="#0E3B43">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --blue: #0F7C74; --blue2: #14B8A6; --deep: #0E3B43; --ink: #142326; --muted: #566b6e; --bg: #f0f6f5; --line: #dde9e7; --saffron: #F2B33D; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; color: var(--ink); background: #fff; line-height: 1.65; }
+  [dir=rtl] body { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", system-ui, sans-serif; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top bar: stays on top while scrolling */
+  nav.bar { position: sticky; top: 0; z-index: 20; background: rgba(14,59,67,.94); backdrop-filter: blur(8px); color: #fff; }
+  nav.bar .wrap { display: flex; align-items: center; gap: 12px; height: 62px; }
+  nav.bar img { width: 36px; height: 36px; border-radius: 10px; }
+  nav.bar b { font-size: 18px; flex: 1; white-space: nowrap; }
+  nav.bar a { color: #fff; text-decoration: none; opacity: .88; font-size: 15px; }
+  nav.bar a:hover { opacity: 1; }
+  .links { display: flex; gap: 20px; }
+  .lang { font: inherit; font-size: 14px; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .lang:hover { background: rgba(255,255,255,.26); }
+
+  header.hero { background: radial-gradient(circle at 12% 20%, rgba(255,255,255,.16) 0 70px, transparent 71px), radial-gradient(circle at 88% 12%, rgba(255,255,255,.12) 0 40px, transparent 41px), radial-gradient(circle at 70% 88%, rgba(255,255,255,.1) 0 90px, transparent 91px), linear-gradient(160deg, var(--deep), var(--blue) 50%, var(--blue2)); color: #fff; padding: 56px 0 78px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
+  .pill { display: inline-block; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 4px 14px; font-size: 14px; margin-bottom: 16px; }
+  h1 { font-size: 46px; line-height: 1.18; margin: 0 0 16px; }
+  .lead { font-size: 19px; opacity: .93; margin: 0 0 26px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; background: #fff; color: var(--blue); font-weight: 600; text-decoration: none; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .btn.solid { background: var(--blue); color: #fff; }
+  .btn.gold { background: var(--saffron); color: #3A2600; }
+  .btn.line { background: #fff; color: var(--blue); border: 1px solid var(--line); }
+  .hero-shot { border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.35); width: 100%; display: block; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; font-size: 15px; opacity: .92; padding: 0; list-style: none; }
+  .facts li::before { content: "✓"; margin-inline-end: 7px; font-weight: 700; color: var(--saffron); }
+
+  section { padding: 68px 0; scroll-margin-top: 60px; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 32px; margin: 0 0 10px; line-height: 1.3; }
+  .sub { color: var(--muted); font-size: 17px; margin: 0 0 32px; max-width: 780px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .feature { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 20px; transition: box-shadow .2s, transform .2s; }
+  .feature:hover { box-shadow: 0 10px 28px rgba(20,32,46,.08); transform: translateY(-2px); }
+  .feature i { display: block; width: 42px; height: 42px; border-radius: 50%; margin-bottom: 12px; }
+  .feature h3 { margin: 0 0 6px; font-size: 17px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .gallery figure, .phones figure { margin: 0; }
+  .gallery figure { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .gallery img { width: 100%; display: block; }
+  .gallery figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); }
+  .prints { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+  .phones figure { text-align: center; }
+  .phones img { width: 100%; border-radius: 22px; border: 6px solid #1b2430; display: block; }
+  .phones figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  a.zoom { display: block; cursor: zoom-in; position: relative; }
+  a.zoom::after { content: "⤢"; position: absolute; top: 10px; inset-inline-end: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(15,27,43,.6); color: #fff;
+                  display: flex; align-items: center; justify-content: center; font-size: 17px; opacity: 0; transition: opacity .2s; }
+  a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+  .steps li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; padding-inline-start: 60px; position: relative; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; inset-inline-start: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%;
+                      background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+  .tabs button { font: inherit; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .tabs button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+  code { direction: ltr; unicode-bidi: isolate; background: #dff2ef; padding: 1px 6px; border-radius: 6px; }
+
+  .dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .dl a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-decoration: none; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .dl a:hover { border-color: var(--blue); box-shadow: 0 10px 28px rgba(15,124,116,.14); }
+  .dl b { display: block; font-size: 17px; color: var(--blue); margin-bottom: 4px; }
+  .dl span { color: var(--muted); font-size: 15px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  details p { margin: 0 0 14px; color: var(--muted); }
+
+  .qb { background: linear-gradient(135deg, #082a30, var(--deep) 55%, var(--blue)); color: #fff; }
+  .qb .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; }
+  .qb h2 { color: #fff; }
+  .qb .sub { color: #d3efeb; }
+  .qb ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .qb li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+  .qb li small { display: block; font-weight: 400; color: #b5e3dc; font-size: 14px; margin-top: 2px; }
+  .qb .tag { display: inline-block; background: var(--saffron); color: #3A2600; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 12px; margin-bottom: 14px; }
+  @media (max-width: 860px) { .qb .wrap { grid-template-columns: 1fr; } .qb ul { grid-template-columns: 1fr; } }
+  footer { background: #082a30; color: #bcd3d0; padding: 36px 0; font-size: 15px; }
+  footer a { color: #fff; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 32px; justify-content: space-between; }
+
+  /* Image viewer */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(8,14,22,.94); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 56px 64px 20px; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: calc(100vh - 130px); border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; opacity: 0; transition: opacity .2s; }
+  .lb img.ready { opacity: 1; }
+  .lb .cap { color: #e6edf6; margin-top: 14px; font-size: 15px; text-align: center; }
+  .lb .count { color: #93a3b8; font-size: 13px; margin-inline-start: 10px; }
+  .lb button { position: absolute; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; border-radius: 50%; width: 46px; height: 46px; font-size: 22px; line-height: 1; }
+  .lb button:hover { background: rgba(255,255,255,.25); }
+  .lb .x { top: 12px; inset-inline-end: 14px; }
+  .lb .prev, .lb .next { top: 50%; transform: translateY(-50%); }
+  .lb .prev { left: 12px; } .lb .next { right: 12px; }
+  .lb .open-full { position: absolute; top: 22px; inset-inline-start: 18px; color: #b8c4d6; font-size: 14px; }
+  body.locked { overflow: hidden; }
+
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } h1 { font-size: 34px; } .links { display: none; } .gallery { grid-template-columns: 1fr; }
+                              .lb { padding: 56px 8px 16px; } .lb .prev, .lb .next { top: auto; bottom: 14px; transform: none; } }
+</style>
+</head>
+<body>
+<nav class="bar">
+  <div class="wrap">
+    <img src="icon.png" alt="">
+    <b data-t="brand">Quantum Expense</b>
+    <div class="links">
+      <a href="#features" data-t="nav_features">Features</a>
+      <a href="#screens" data-t="nav_screens">Screens</a>
+      <a href="#download" data-t="nav_download">Download</a>
+      <a href="#faq" data-t="nav_faq">FAQ</a>
+      <a href="#quantum-billing" data-t="nav_qb">Quantum Billing</a>
+    </div>
+    <button class="lang" id="lang" lang="ar">العربية</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill" data-t="pill">Free · Android · Arabic and English</span>
+      <h1 data-t="h1">Know where your money goes. Snap a receipt and it is recorded.</h1>
+      <p class="lead" data-t="lead">Track expenses and income, plan budgets, never miss a bill and see clear reports. Point the camera at a receipt and the store, date, total, VAT and items fill themselves in, read on your phone with no internet.</p>
+      <div class="btns">
+        <a class="btn gold" data-apk href="https://github.com/Quantum-Billing-Company/public/releases" data-t="btn_apk">Download for Android</a>
+        <a class="btn ghost" href="#features" data-t="btn_more">See what it does</a>
+      </div>
+      <ul class="facts">
+        <li data-t="fact1">Works with no internet</li>
+        <li data-t="fact2">Reads Arabic and English receipts</li>
+        <li data-t="fact3">Every feature free</li>
+        <li data-t="fact4">No ads, no account</li>
+      </ul>
+    </div>
+    <div id="hero-shot" class="phones" style="max-width:300px;margin:0 auto"></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-t="feat_h">Everything you need to manage your money</h2>
+    <p class="sub" data-t="feat_sub">Your records and receipt photos stay on your phone. Nothing is sent anywhere unless you choose to share an export or a backup.</p>
+    <div class="features" id="features-list"></div>
+  </div>
+</section>
+
+<section id="screens" class="alt">
+  <div class="wrap">
+    <h2 data-t="phone_h">See it on the phone</h2>
+    <p class="sub" data-t="phone_sub">Sample data in English or Arabic. Click a picture to enlarge it.</p>
+    <div class="tabs" data-for="mobile"><button data-l="en">English</button><button data-l="ar">العربية</button></div>
+    <div class="phones" id="mobile"></div>
+  </div>
+</section>
+
+<section id="reader">
+  <div class="wrap">
+    <h2 data-t="ocr_h">A receipt reader that runs on your phone</h2>
+    <p class="sub" data-t="ocr_sub">The reader first reads the text of the receipt, then our own small network decides which line is the store, the date, the total, the VAT and each item. Both steps run on the phone in about a second, so your receipts never leave it.</p>
+    <ol class="steps">
+      <li data-t="ocr_1">Take a photo of the receipt, or pick one from the gallery.</li>
+      <li data-t="ocr_2">The store, date, total, VAT, VAT number and items are filled in, in Arabic or English, with Hijri dates too.</li>
+      <li data-t="ocr_3">Fields it is unsure of are marked, so you check them before saving.</li>
+      <li data-t="ocr_4">The photo is kept with the expense, and the category is suggested from the store.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="start" class="alt">
+  <div class="wrap">
+    <h2 data-t="start_h">Ready in a minute</h2>
+    <ol class="steps">
+      <li data-t="start_1">Install the app and choose your language and currency.</li>
+      <li data-t="start_2">Keep the <b>cash</b> and <b>bank</b> accounts, or add your own cards and wallets.</li>
+      <li data-t="start_3">Add your first expense in three taps, or scan a receipt.</li>
+      <li data-t="start_4">Set a monthly budget and add your bills, and the app reminds you on time.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2 data-t="dl_h">Download</h2>
+    <p class="sub" data-t="dl_sub">Free, with every feature included: backups, exports, unlimited debts and custom report ranges.</p>
+    <div class="dl">
+      <a data-apk href="https://github.com/Quantum-Billing-Company/public/releases"><b data-t="dl_apk">Android (APK)</b><span data-t="dl_apk_d">For Android 7 and later. Open the file on your phone to install it.</span></a>
+      <a href="#download" aria-disabled="true"><b data-t="dl_play">Google Play</b><span data-t="dl_play_d">Coming soon to the Play Store.</span></a>
+    </div>
+    <p class="note" data-t="dl_note">Running a business? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>, from the same team.</p>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <h2 data-t="faq_h">Questions and answers</h2>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<section id="quantum-billing" class="qb">
+  <div class="wrap">
+    <div>
+      <span class="tag" data-t="qb_tag">From the same team</span>
+      <h2 data-t="qb_h">Tracking a business? Try Quantum Billing</h2>
+      <p class="sub" data-t="qb_sub">Quantum Expense is made for personal and family money. For a company's invoices, full accounting, branches and users, Quantum Billing is the complete system from the team behind this app.</p>
+      <div class="btns">
+        <a class="btn" data-href="qb" href="https://www.quantum-billing.com/en" data-t="qb_btn">Visit Quantum Billing</a>
+      </div>
+    </div>
+    <ul>
+      <li data-t="qb_1">Invoices and VAT<small>ZATCA e-invoicing in Saudi Arabia</small></li>
+      <li data-t="qb_2">Full accounting<small>Accounts, journals and financial statements</small></li>
+      <li data-t="qb_3">Branches<small>Several shops in one system</small></li>
+      <li data-t="qb_4">Users and rights<small>Each employee with their own login</small></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span data-t="foot1">Quantum Expense, by Quantum Billing, LLC.</span><br><span data-t="foot2">Running a business? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>.</span></div>
+    <div><a href="privacy.html" data-t="foot_privacy">Privacy policy</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></div>
+  </div>
+</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <a class="open-full" id="lb-full" target="_blank" rel="noopener" data-t="lb_full">Open full size</a>
+  <button class="x" id="lb-x" aria-label="Close">✕</button>
+  <button class="prev" id="lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" alt="">
+  <div class="cap"><span id="lb-cap"></span><span class="count" id="lb-count"></span></div>
+  <button class="next" id="lb-next" aria-label="Next">›</button>
+</div>
+
+<script>
+const T = {
+  brand: ['Quantum Expense', 'كوانتم للمصروفات'],
+  nav_features: ['Features', 'المزايا'], nav_screens: ['Screens', 'الشاشات'], nav_download: ['Download', 'التحميل'], nav_faq: ['FAQ', 'أسئلة شائعة'], nav_qb: ['Quantum Billing', 'كوانتم بيلنج'],
+  pill: ['Free · Android · Arabic and English', 'مجاني · أندرويد · عربي وإنجليزي'],
+  h1: ['Know where your money goes. Snap a receipt and it is recorded.', 'اعرف أين تذهب أموالك. صوّر الإيصال ويُسجَّل المصروف.'],
+  lead: ['Track expenses and income, plan budgets, never miss a bill and see clear reports. Point the camera at a receipt and the store, date, total, VAT and items fill themselves in, read on your phone with no internet.',
+         'سجّل مصروفاتك ودخلك، وخطّط ميزانياتك، ولا تنسَ فاتورة، وشاهد تقارير واضحة. وجّه الكاميرا إلى الإيصال فيُملأ اسم المتجر والتاريخ والإجمالي والضريبة والأصناف تلقائياً، وتتم القراءة على جوالك دون إنترنت.'],
+  btn_apk: ['Download for Android', 'تحميل لأندرويد'], btn_more: ['See what it does', 'تعرّف على المزايا'],
+  fact1: ['Works with no internet', 'يعمل بدون إنترنت'], fact2: ['Reads Arabic and English receipts', 'يقرأ الإيصالات العربية والإنجليزية'], fact3: ['Every feature free', 'كل المزايا مجانية'], fact4: ['No ads, no account', 'بلا إعلانات ولا حساب'],
+  feat_h: ['Everything you need to manage your money', 'كل ما تحتاجه لإدارة أموالك'],
+  feat_sub: ['Your records and receipt photos stay on your phone. Nothing is sent anywhere unless you choose to share an export or a backup.',
+             'سجلاتك وصور إيصالاتك تبقى على جوالك. لا يُرسل شيء إلا عندما تختار مشاركة ملف تصدير أو نسخة احتياطية.'],
+  phone_h: ['See it on the phone', 'شاهده على الجوال'],
+  phone_sub: ['Sample data in English or Arabic. Click a picture to enlarge it.', 'بيانات تجريبية بالعربية أو الإنجليزية. اضغط على أي صورة لتكبيرها.'],
+  ocr_h: ['A receipt reader that runs on your phone', 'قارئ إيصالات يعمل على جوالك'],
+  ocr_sub: ['The reader first reads the text of the receipt, then our own small network decides which line is the store, the date, the total, the VAT and each item. Both steps run on the phone in about a second, so your receipts never leave it.',
+            'يقرأ القارئ نص الإيصال أولاً، ثم تحدد شبكتنا الصغيرة الخاصة أي سطر هو اسم المتجر والتاريخ والإجمالي والضريبة وكل صنف. والخطوتان تعملان على الجوال في نحو ثانية، فلا تغادر إيصالاتك جوالك.'],
+  ocr_1: ['Take a photo of the receipt, or pick one from the gallery.', 'صوّر الإيصال، أو اختر صورته من المعرض.'],
+  ocr_2: ['The store, date, total, VAT, VAT number and items are filled in, in Arabic or English, with Hijri dates too.', 'يُملأ اسم المتجر والتاريخ والإجمالي والضريبة والرقم الضريبي والأصناف، بالعربية أو الإنجليزية، مع التاريخ الهجري أيضاً.'],
+  ocr_3: ['Fields it is unsure of are marked, so you check them before saving.', 'تُميَّز الحقول غير المؤكدة لتراجعها قبل الحفظ.'],
+  ocr_4: ['The photo is kept with the expense, and the category is suggested from the store.', 'تُحفظ الصورة مع المصروف، ويُقترح التصنيف من اسم المتجر.'],
+  start_h: ['Ready in a minute', 'جاهز خلال دقيقة'],
+  start_1: ['Install the app and choose your language and currency.', 'ثبّت التطبيق واختر اللغة والعملة.'],
+  start_2: ['Keep the <b>cash</b> and <b>bank</b> accounts, or add your own cards and wallets.', 'أبقِ حسابَي <b>النقد</b> و<b>البنك</b>، أو أضف بطاقاتك ومحافظك.'],
+  start_3: ['Add your first expense in three taps, or scan a receipt.', 'أضف أول مصروف بثلاث لمسات، أو امسح إيصالاً.'],
+  start_4: ['Set a monthly budget and add your bills, and the app reminds you on time.', 'حدّد ميزانية شهرية وأضف فواتيرك، ويذكّرك التطبيق في موعدها.'],
+  dl_h: ['Download', 'التحميل'], dl_sub: ['Free, with every feature included: backups, exports, unlimited debts and custom report ranges.', 'مجاني، مع كل المزايا: النسخ الاحتياطي والتصدير والديون بلا حد والتقارير بفترة مخصصة.'],
+  dl_apk: ['Android (APK)', 'أندرويد (APK)'], dl_apk_d: ['For Android 7 and later. Open the file on your phone to install it.', 'لأندرويد 7 فأحدث. افتح الملف على جوالك لتثبيته.'],
+  dl_play: ['Google Play', 'Google Play'], dl_play_d: ['Coming soon to the Play Store.', 'قريباً على متجر Google Play.'],
+  dl_note: ['Running a business? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>, from the same team.',
+            'تدير نشاطاً تجارياً؟ اطّلع على <a href="https://www.quantum-billing.com/ar/">كوانتم بيلنج</a> من نفس الفريق.'],
+  faq_h: ['Questions and answers', 'أسئلة وأجوبة'],
+  qb_tag: ['From the same team', 'من نفس الفريق'],
+  qb_h: ['Tracking a business? Try Quantum Billing', 'تتابع حسابات نشاط تجاري؟ جرّب كوانتم بيلنج'],
+  qb_sub: ['Quantum Expense is made for personal and family money. For a company\'s invoices, full accounting, branches and users, Quantum Billing is the complete system from the team behind this app.',
+           'كوانتم للمصروفات مصمم للمال الشخصي والعائلي. ولفواتير الشركات والمحاسبة الكاملة والفروع والمستخدمين، فإن كوانتم بيلنج هو النظام المتكامل من الفريق نفسه.'],
+  qb_btn: ['Visit Quantum Billing', 'زر موقع كوانتم بيلنج'],
+  qb_1: ['Invoices and VAT<small>ZATCA e-invoicing in Saudi Arabia</small>', 'الفواتير والضريبة<small>الفوترة الإلكترونية لزاتكا في السعودية</small>'],
+  qb_2: ['Full accounting<small>Accounts, journals and financial statements</small>', 'محاسبة كاملة<small>حسابات وقيود وقوائم مالية</small>'],
+  qb_3: ['Branches<small>Several shops in one system</small>', 'الفروع<small>عدة متاجر في نظام واحد</small>'],
+  qb_4: ['Users and rights<small>Each employee with their own login</small>', 'المستخدمون والصلاحيات<small>لكل موظف دخوله الخاص</small>'],
+  foot1: ['Quantum Expense, by Quantum Billing, LLC.', 'كوانتم للمصروفات، من Quantum Billing, LLC.'],
+  foot2: ['Running a business? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>.', 'تدير نشاطاً تجارياً؟ اطّلع على <a href="https://www.quantum-billing.com/ar/">كوانتم بيلنج</a>.'],
+  foot_privacy: ['Privacy policy', 'سياسة الخصوصية'], lb_full: ['Open full size', 'فتح بالحجم الكامل'],
+};
+const FEATURES = [
+  ['#14B8A6', 'Scan receipts', 'Snap a receipt and the store, date, total, VAT, VAT number and items are read on the phone, in Arabic and English, with no internet. The photo stays with the expense.',
+              'مسح الإيصالات', 'صوّر الإيصال فيُقرأ اسم المتجر والتاريخ والإجمالي والضريبة والرقم الضريبي والأصناف على الجوال، بالعربية والإنجليزية، دون إنترنت. وتبقى الصورة مع المصروف.'],
+  ['#0E3B43', 'Expenses and income in seconds', 'Amount, category and account, and you are done. Stores you used before come back with their category, and a note, tags and a photo are there when you want them.',
+              'المصروفات والدخل في ثوانٍ', 'المبلغ والتصنيف والحساب وانتهيت. المتاجر التي استخدمتها تعود بتصنيفها، والملاحظات والوسوم والصورة متاحة متى أردت.'],
+  ['#F2B33D', 'Budgets', 'Monthly, weekly, yearly or custom budgets for all spending or for chosen categories and accounts, with a bar that turns from green to red, money carried over and an alert before you go over.',
+              'الميزانيات', 'ميزانيات شهرية أو أسبوعية أو سنوية أو بفترة مخصصة لكل المصروفات أو لتصنيفات وحسابات تختارها، مع شريط يتحول من الأخضر إلى الأحمر، وترحيل المتبقي، وتنبيه قبل التجاوز.'],
+  ['#C62828', 'Bills on any schedule', 'Rent every month, a subscription every 3 months, insurance every year: each bill is recorded by itself or with one tap, and you are reminded days before it is due.',
+              'الفواتير بأي جدول', 'الإيجار كل شهر، واشتراك كل 3 أشهر، والتأمين كل سنة: تُسجَّل كل فاتورة تلقائياً أو بلمسة، ويصلك تذكير قبل موعدها بأيام.'],
+  ['#1565C0', 'Unlimited accounts', 'Cash, bank accounts, cards, savings and wallets, each with its balance, plus transfers between them and an overall total.',
+              'حسابات بلا حد', 'النقد والحسابات البنكية والبطاقات والمدخرات والمحافظ، لكل منها رصيده، مع التحويل بينها والإجمالي العام.'],
+  ['#5E35B1', 'Reports', 'Spending by category, cash flow, trends over months and spending by store, for this month, last month, the year or any dates you choose.',
+              'التقارير', 'المصروفات حسب التصنيف، والتدفق النقدي، والاتجاهات عبر الأشهر، والمصروفات حسب المتجر، لهذا الشهر أو الماضي أو السنة أو أي فترة تختارها.'],
+  ['#EF6C00', 'Debts', 'Money you lent and money you borrowed, with each payment back, what is left and when it is due. As many as you need.',
+              'الديون', 'المبالغ التي أقرضتها والتي اقترضتها، مع كل دفعة سداد والمتبقي وموعد الاستحقاق، بلا حد.'],
+  ['#2E7D32', 'Templates', 'Save the expenses you repeat, like fuel or coffee, and add them again in a couple of taps.',
+              'القوالب', 'احفظ المصروفات المتكررة مثل الوقود أو القهوة، وأضفها مرة أخرى بلمستين.'],
+  ['#AD1457', 'Export to PDF, Excel and CSV', 'Share any period as a PDF report, an Excel workbook or a CSV file, and bring records in from a CSV file.',
+              'التصدير إلى PDF وExcel وCSV', 'شارك أي فترة كتقرير PDF أو ملف Excel أو CSV، واستورد السجلات من ملف CSV.'],
+  ['#455A64', 'Backup and restore', 'One file holds all your records and receipt photos, to keep or move to a new phone. A daily backup is also kept on the phone.',
+              'النسخ الاحتياطي والاستعادة', 'ملف واحد يضم كل سجلاتك وصور إيصالاتك لتحفظه أو تنقله إلى جوال جديد، مع نسخة احتياطية يومية على الجوال.'],
+  ['#00897B', 'Passcode and fingerprint', 'Lock the app with a passcode, and open it with your fingerprint or face.',
+              'رمز القفل والبصمة', 'اقفل التطبيق برمز سري، وافتحه ببصمتك أو وجهك.'],
+  ['#6D4C41', 'Arabic, English and any currency', 'The whole app in Arabic or English, right to left where it should be, with riyals, dirhams, pounds or any currency, and the month starting on your salary day.',
+              'العربية والإنجليزية وأي عملة', 'التطبيق كاملاً بالعربية أو الإنجليزية من اليمين إلى اليسار، بالريال أو الدرهم أو الجنيه أو أي عملة، مع بداية الشهر يوم الراتب.'],
+];
+const FAQ = [
+  ['Is it really free?', 'Yes. Every feature is included, the ones other apps sell too: backups, PDF and Excel export, unlimited debts and reports for any dates. There are no ads and no account.',
+   'هل هو مجاني فعلاً؟', 'نعم. كل المزايا متاحة، ومنها ما تبيعه تطبيقات أخرى: النسخ الاحتياطي، والتصدير إلى PDF وExcel، والديون بلا حد، والتقارير لأي فترة. ولا توجد إعلانات ولا حساب.'],
+  ['Where are my records and receipts kept?', 'Only on your phone. We never receive them. Make a backup from More › Backup and keep it somewhere safe, or move it to a new phone.',
+   'أين تُحفظ سجلاتي وإيصالاتي؟', 'على جوالك فقط، ولا تصلنا أبداً. خذ نسخة احتياطية من المزيد › النسخ الاحتياطي واحفظها في مكان آمن أو انقلها إلى جوال جديد.'],
+  ['How well does it read receipts?', 'On 106 real receipt photos it had never seen, it found the right total on 102 and the right date on 101. Arabic, English and bilingual receipts are supported, and anything it is unsure of is marked for you to check.',
+   'ما دقة قراءة الإيصالات؟', 'على 106 صور إيصالات حقيقية لم يرها من قبل، استخرج الإجمالي الصحيح في 102 منها والتاريخ الصحيح في 101. ويدعم الإيصالات العربية والإنجليزية وثنائية اللغة، ويُميّز ما لم يتأكد منه لتراجعه.'],
+  ['Does it need the internet?', 'No. Everything works offline, the receipt reader included. The app does not even ask for internet access.',
+   'هل يحتاج إلى إنترنت؟', 'لا. كل شيء يعمل دون إنترنت، بما في ذلك قارئ الإيصالات. والتطبيق لا يطلب صلاحية الإنترنت أصلاً.'],
+  ['Can my month start on my salary day?', 'Yes. Choose the first day of your month in Settings, and the week\'s first day too. Budgets and reports follow it.',
+   'هل يمكن أن يبدأ شهري يوم الراتب؟', 'نعم. اختر أول يوم في الشهر من الإعدادات، وأول يوم في الأسبوع أيضاً، وتتبعه الميزانيات والتقارير.'],
+  ['How do I move to a new phone?', 'On the old phone, open More › Backup › Share backup and send the file to yourself. On the new phone, install the app and choose Restore.',
+   'كيف أنتقل إلى جوال جديد؟', 'في الجوال القديم افتح المزيد › النسخ الاحتياطي › مشاركة النسخة وأرسل الملف لنفسك. وفي الجوال الجديد ثبّت التطبيق واختر الاستعادة.'],
+];
+const MOBILE = { en: [], ar: [] };
+const SHOTS = [
+  ['home', 'Home: this month at a glance', 'الرئيسية: هذا الشهر في لمحة'],
+  ['scan', 'A scanned receipt', 'إيصال ممسوح'],
+  ['add', 'New expense', 'مصروف جديد'],
+  ['txns', 'Transactions', 'العمليات'],
+  ['budgets', 'Budgets', 'الميزانيات'],
+  ['bills', 'Bills', 'الفواتير'],
+  ['reports', 'Reports', 'التقارير'],
+  ['accounts', 'Accounts', 'الحسابات'],
+  ['debts', 'Debts', 'الديون'],
+];
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const shot = (dir, f, c) => el('figure', {},
+  el('a', { href: dir + f + '.png', className: 'zoom', title: c }, el('img', { src: 'screenshots/small/' + f + '.jpg', alt: c, loading: 'lazy' })),
+  el('figcaption', { dir: 'auto' }, c));
+
+let lang = 'en';
+function setTab(l) {
+  document.querySelectorAll('.tabs[data-for=mobile] button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  document.getElementById('mobile').replaceChildren(...SHOTS.filter(s => AVAIL.includes(l + '-' + s[0]))
+    .map(s => shot('screenshots/', l + '-' + s[0], s[l === 'ar' ? 2 : 1])));
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.l); });
+
+function setLang(l, remember) {
+  lang = l; const ar = l === 'ar', i = ar ? 1 : 0;
+  document.documentElement.lang = l; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v) e.innerHTML = v[i]; });
+  document.querySelectorAll('[data-href=qb]').forEach(a => { a.href = ar ? 'https://www.quantum-billing.com/ar/' : 'https://www.quantum-billing.com/en'; });
+  const btn = document.getElementById('lang');
+  btn.textContent = ar ? 'English' : 'العربية'; btn.lang = ar ? 'en' : 'ar';
+  document.title = ar ? 'كوانتم للمصروفات: متابعة المصروفات مجاناً مع قراءة الإيصالات' : 'Quantum Expense: free expense tracker that reads your receipts, in Arabic and English';
+  document.getElementById('features-list').replaceChildren(...FEATURES.map(f =>
+    el('div', { className: 'feature' }, el('i', { style: 'background:' + f[0] }), el('h3', { textContent: f[ar ? 3 : 1] }), el('p', { textContent: f[ar ? 4 : 2] }))));
+  document.getElementById('faq-list').replaceChildren(...FAQ.map(q =>
+    el('details', {}, el('summary', { textContent: q[ar ? 2 : 0] }), el('p', { textContent: q[ar ? 3 : 1] }))));
+  document.getElementById('hero-shot').replaceChildren(AVAIL.includes(l + '-home') ? shot('screenshots/', l + '-home', ar ? 'الرئيسية' : 'Home') : el('img', { src: 'icon.png', alt: '', className: 'hero-shot' }));
+  document.getElementById('screens').hidden = !AVAIL.some(a => a.startsWith(l + '-'));
+  setTab(l);
+  if (remember) { try { localStorage.setItem('qex_lang', l); } catch (e) {} history.replaceState(null, '', '?lang=' + l + location.hash); }
+}
+document.getElementById('lang').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar', true));
+
+// Image viewer: any a.zoom opens here; arrows move within the same gallery.
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+let items = [], at = 0, lastFocus = null;
+function render() {
+  const a = items[at]; lbImg.classList.remove('ready');
+  lbImg.src = a.href; lbImg.alt = a.title;
+  document.getElementById('lb-cap').textContent = a.title;
+  document.getElementById('lb-count').textContent = items.length > 1 ? `${at + 1} / ${items.length}` : '';
+  document.getElementById('lb-full').href = a.href;
+  const many = items.length > 1;
+  document.getElementById('lb-prev').hidden = document.getElementById('lb-next').hidden = !many;
+  // Load the neighbours early so the arrows feel instant.
+  if (many) [1, -1].forEach(d => { new Image().src = items[(at + d + items.length) % items.length].href; });
+}
+lbImg.addEventListener('load', () => lbImg.classList.add('ready'));
+function openLb(a) {
+  const group = a.closest('.gallery, .phones') || a.parentElement;
+  items = [...group.querySelectorAll('a.zoom')]; at = items.indexOf(a);
+  lastFocus = document.activeElement; lb.classList.add('open'); document.body.classList.add('locked');
+  render(); document.getElementById('lb-x').focus();
+}
+function closeLb() { lb.classList.remove('open'); document.body.classList.remove('locked'); lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+const step = d => { at = (at + d + items.length) % items.length; render(); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.zoom');
+  if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openLb(a); }
+});
+document.getElementById('lb-x').onclick = closeLb;
+// Left/right follow the screen in both languages: "next" is always the right arrow.
+document.getElementById('lb-prev').onclick = () => step(-1);
+document.getElementById('lb-next').onclick = () => step(1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+});
+let sx = null;
+lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+});
+
+
+const AVAIL = ["ar-accounts", "ar-add", "ar-bills", "ar-budgets", "ar-debts", "ar-home", "ar-reports", "ar-scan", "ar-txns", "en-accounts", "en-add", "en-bills", "en-budgets", "en-debts", "en-home", "en-reports", "en-scan", "en-txns"];
+{
+  const q = new URLSearchParams(location.search).get('lang');
+  let saved = null; try { saved = localStorage.getItem('qex_lang'); } catch (e) {}
+  const nav = (navigator.language || '').startsWith('ar') ? 'ar' : 'en';
+  setLang(q === 'ar' || q === 'en' ? q : (saved || nav), false);
+}
+</script>
+</body>
+</html>
