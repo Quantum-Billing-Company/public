@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum FX Camera: live face lenses, cartoon styles and background swaps</title>
+<meta name="description" content="Quantum FX Camera is a free, colorful camera for Android and Windows with more than 100 live lenses: face stickers, funny face warps, beauty, cartoon and art styles, retro looks and background swaps, all running on your device, in Arabic and English.">
+<meta property="og:title" content="Quantum FX Camera">
+<meta property="og:description" content="More than 100 live lenses, 20 color looks and fun frames. Everything runs on your phone; your photos are never uploaded.">
+<meta property="og:image" content="https://quantum-billing-company.github.io/public/camera/icon.png">
+<meta name="theme-color" content="#16122B">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --pink:#FF3D7F; --orange:#FF9A3D; --violet:#7B5CFF; --sky:#2EC5FF; --lime:#3BD67F; --sun:#FFC21A; --night:#0E0B1F; --ink:#16122B; --text:#F4F1FF; --muted:#B8B1D6; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; background:var(--night); color:var(--text); line-height:1.6; }
+  a { color:var(--sky); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 20px; }
+  nav { position:sticky; top:0; z-index:10; background:rgba(14,11,31,.88); backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,.08); }
+  nav .wrap { display:flex; align-items:center; gap:14px; height:62px; }
+  nav img { width:36px; height:36px; border-radius:10px; }
+  nav b { flex:1; font-size:18px; }
+  nav .links a { color:#fff; opacity:.85; text-decoration:none; margin-inline-start:18px; font-size:15px; }
+  .lang { font:inherit; font-size:14px; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:5px 14px; cursor:pointer; }
+  .grad { background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  header { padding:60px 0 70px; background:radial-gradient(circle at 15% 20%,rgba(123,92,255,.35),transparent 40%),radial-gradient(circle at 85% 30%,rgba(255,61,127,.3),transparent 40%),radial-gradient(circle at 60% 90%,rgba(255,154,61,.25),transparent 45%); }
+  .hero { display:grid; grid-template-columns:1.05fr 1fr; gap:40px; align-items:center; }
+  h1 { font-size:clamp(32px,5vw,54px); line-height:1.1; margin:12px 0 16px; }
+  .pill { display:inline-block; border-radius:999px; padding:5px 14px; font-size:14px; font-weight:600; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25); }
+  .lead { font-size:19px; color:var(--muted); max-width:560px; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+  .btn { display:inline-block; padding:13px 24px; border-radius:999px; font-weight:700; text-decoration:none; color:#fff; }
+  .btn.main { background:linear-gradient(90deg,var(--pink),var(--orange)); box-shadow:0 10px 30px rgba(255,61,127,.35); }
+  .btn.ghost { border:1px solid rgba(255,255,255,.35); }
+  .phones { display:flex; gap:14px; justify-content:center; }
+  .phones img { width:44%; max-width:250px; border-radius:26px; box-shadow:0 20px 50px rgba(0,0,0,.5); border:2px solid rgba(255,255,255,.12); }
+  .phones img:nth-child(2) { margin-top:46px; }
+  section { padding:64px 0; }
+  h2 { font-size:clamp(26px,3.6vw,38px); margin:0 0 10px; }
+  .sub { color:var(--muted); margin:0 0 30px; max-width:720px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:34px; }
+  .stat { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:16px; text-align:center; }
+  .stat b { display:block; font-size:30px; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card { border-radius:22px; padding:22px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); }
+  .card .dot { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-size:22px; margin-bottom:12px; }
+  .card h3 { margin:0 0 6px; font-size:19px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .tags span { font-size:12px; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.08); color:#e8e3ff; }
+  .shots { display:flex; gap:14px; overflow-x:auto; padding-bottom:12px; scroll-snap-type:x mandatory; }
+  .shots figure { margin:0; flex:0 0 220px; scroll-snap-align:start; }
+  .shots img { width:100%; border-radius:22px; border:2px solid rgba(255,255,255,.1); }
+  .shots figcaption { text-align:center; font-size:14px; color:var(--muted); margin-top:6px; }
+  .dl { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .dl a { display:block; text-decoration:none; color:#fff; padding:22px; border-radius:22px; background:linear-gradient(135deg,rgba(123,92,255,.35),rgba(255,61,127,.25)); border:1px solid rgba(255,255,255,.15); }
+  .dl a[aria-disabled] { opacity:.6; pointer-events:none; background:rgba(255,255,255,.05); }
+  .dl b { display:block; font-size:19px; margin-bottom:4px; }
+  .dl span { color:var(--muted); font-size:15px; }
+  details { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:14px 18px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:700; }
+  details p { color:var(--muted); margin:10px 0 0; }
+  footer { padding:34px 0 50px; color:var(--muted); font-size:14px; border-top:1px solid rgba(255,255,255,.08); }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; }
+  @media (max-width:880px) { .hero,.cards,.dl { grid-template-columns:1fr; } .stats { grid-template-columns:repeat(2,1fr); } nav .links { display:none; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <img src="icon.png" alt="">
+    <b data-t="name">FX Camera</b>
+    <span class="links">
+      <a href="#lenses" data-t="nav_lenses">Lenses</a>
+      <a href="#screens" data-t="nav_screens">Screens</a>
+      <a href="#download" data-t="nav_download">Download</a>
+      <a href="#faq" data-t="nav_faq">FAQ</a>
+    </span>
+    <button class="lang" id="lang">العربية</button>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <span class="pill" data-t="pill">Free · Android and Windows · Arabic and English</span>
+      <h1><span data-t="h1a">Your camera,</span> <span class="grad" data-t="h1b">a hundred ways.</span></h1>
+      <p class="lead" data-t="lead">Bunny ears, big eyes, cartoon and anime styles, outer space behind you, retro TV and VHS looks. Pick a lens, see it live, snap, and share.</p>
+      <div class="btns">
+        <a class="btn main" href="https://github.com/Quantum-Billing-Company/public/releases" data-t="btn_apk">Download for Android</a>
+        <a class="btn ghost" href="#lenses" data-t="btn_more">See the lenses</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b class="grad">101</b><span data-t="s1">lenses</span></div>
+        <div class="stat"><b class="grad">20</b><span data-t="s2">color looks</span></div>
+        <div class="stat"><b class="grad">9</b><span data-t="s3">frames</span></div>
+        <div class="stat"><b class="grad">0</b><span data-t="s4">uploads</span></div>
+      </div>
+    </div>
+    <div class="phones">
+      <img data-shot="lens" src="screenshots/small/en-lens.jpg" alt="Bunny Pop lens">
+      <img data-shot="background" src="screenshots/small/en-background.jpg" alt="Outer Space background">
+    </div>
+  </div>
+</header>
+
+<section id="lenses">
+  <div class="wrap">
+    <h2 data-t="lenses_h">Six kinds of lenses</h2>
+    <p class="sub" data-t="lenses_sub">Mix one lens with a color look and a frame. Every effect is drawn on the phone by a fast C++ engine, so it keeps up with the live camera.</p>
+    <div class="cards">
+      <div class="card"><div class="dot" style="background:linear-gradient(135deg,#FF4D8D,#FF9A62)">🐰</div><h3 data-t="c1">Face stickers</h3><p data-t="c1d">31 stickers that follow your face: animal ears, crowns, halos, glasses, hats, hearts and confetti that bursts when you open your mouth.</p></div>
+      <div class="card"><div class="dot" style="background:linear-gradient(135deg,#2EC5FF,#5C7CFF)">👀</div><h3 data-t="c2">Funny faces</h3><p data-t="c2d">15 face warps: big eyes, mini face, balloon head, alien, long nose, chipmunk cheeks, jelly wobble, mirror face and a two-person face swap.</p></div>
+      <div class="card"><div class="dot" style="background:linear-gradient(135deg,#FFB627,#FF6A3D)">✨</div><h3 data-t="c3">Beauty</h3><p data-t="c3d">Soft skin, glow up, velvet matte and sun kissed, plus a beauty slider that works with any face sticker.</p></div>
+      <div class="card"><div class="dot" style="background:linear-gradient(135deg,#7B5CFF,#E05CFF)">🎨</div><h3 data-t="c4">Cartoon and art</h3><p data-t="c4d">16 styles: toon, anime pastel, comic book, clay, pencil sketch, oil paint, watercolor, pop grid, 8-bit, neon lines and more.</p></div>
+      <div class="card"><div class="dot" style="background:linear-gradient(135deg,#14C8B4,#3B8CFF)">📺</div><h3 data-t="c5">Fun and retro</h3><p data-t="c5d">22 looks: fisheye, funhouse, kaleido, heat and night vision, X-ray, glitch, VHS tape, retro TV, old film, light leaks and warp speed.</p></div>
+      <div class="card"><div class="dot" style="background:linear-gradient(135deg,#3BD67F,#B8F04A)">🪐</div><h3 data-t="c6">Backgrounds</h3><p data-t="c6d">13 swaps that find you in the picture: portrait blur, color pop, outer space, sunset sea, synthwave, underwater, confetti, your own photo, neon outline, sticker me and echo clones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2 data-t="screens_h">See it in action</h2>
+    <p class="sub" data-t="screens_sub">These pictures come straight from the app, with the real effects applied.</p>
+    <div class="shots" id="shots"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-t="share_h">Save, share and edit again</h2>
+    <p class="sub" data-t="share_sub">Every photo lands in the app's own gallery first. Share it to any app, save it to your phone's Photos, export a PNG, or open it again and try another lens: the original is kept.</p>
+    <div class="cards">
+      <div class="card"><h3 data-t="f1">Private by design</h3><p data-t="f1d">Face and body detection runs on the phone with no internet. Your photos stay on your device until you share them.</p></div>
+      <div class="card"><h3 data-t="f2">Fast native engine</h3><p data-t="f2d">Effects run in C++ on several cores in the background, so the preview stays smooth while you switch lenses.</p></div>
+      <div class="card"><h3 data-t="f3">Arabic and English</h3><p data-t="f3d">The whole app switches between Arabic and English, right to left included.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2 data-t="dl_h">Download</h2>
+    <p class="sub" data-t="dl_sub">Free, with every lens included.</p>
+    <div class="dl">
+      <a href="https://github.com/Quantum-Billing-Company/public/releases"><b data-t="dl_apk">Android (APK)</b><span data-t="dl_apk_d">For Android 7 and later. Open the file on your phone to install it.</span></a>
+      <a href="https://github.com/Quantum-Billing-Company/public/releases"><b data-t="dl_win">Windows</b><span data-t="dl_win_d">Unzip and run. Live colors with your webcam, and every style on the photos you take or open.</span></a>
+      <a href="#download" aria-disabled="true"><b data-t="dl_play">Google Play</b><span data-t="dl_play_d">Coming soon to the Play Store.</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 data-t="faq_h">Questions</h2>
+    <details><summary data-t="q1">Do my photos get uploaded?</summary><p data-t="a1">No. Everything, including finding your face and body, happens on the phone. Nothing is sent anywhere until you choose to share.</p></details>
+    <details><summary data-t="q2">Why do some lenses say they need the Android app?</summary><p data-t="a2">Face stickers, funny faces and background swaps use face and body detection that runs on Android. On Windows you get live color looks and every cartoon, art and retro style on your photos.</p></details>
+    <details><summary data-t="q3">Can I change the effect after taking the photo?</summary><p data-t="a3">Yes. Open the photo in the gallery and tap Edit. The untouched original is kept, so you can try any lens, color or frame again.</p></details>
+    <details><summary data-t="q4">Does it work without internet?</summary><p data-t="a4">Yes, the camera, every effect and the gallery work fully offline.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot">Quantum FX Camera is made by Quantum Billing.</span>
+    <span><a href="privacy.html" data-t="privacy">Privacy policy</a> · <a id="qb" href="https://www.quantum-billing.com/en" data-t="qb">Quantum Billing</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></span>
+  </div>
+</footer>
+
+<script>
+const T = {
+  name:['FX Camera','كاميرا FX'], nav_lenses:['Lenses','العدسات'], nav_screens:['Screens','الشاشات'], nav_download:['Download','التحميل'], nav_faq:['FAQ','أسئلة شائعة'],
+  pill:['Free · Android and Windows · Arabic and English','مجاني · أندرويد وويندوز · عربي وإنجليزي'],
+  h1a:['Your camera,','كاميرتك،'], h1b:['a hundred ways.','بمئة شكل.'],
+  lead:['Bunny ears, big eyes, cartoon and anime styles, outer space behind you, retro TV and VHS looks. Pick a lens, see it live, snap, and share.','آذان أرنب، عيون كبيرة، كرتون وأنمي، الفضاء خلفك، وتلفاز قديم وشريط فيديو. اختر عدسة، شاهدها مباشرة، التقط، وشارك.'],
+  btn_apk:['Download for Android','تحميل لأندرويد'], btn_more:['See the lenses','شاهد العدسات'],
+  s1:['lenses','عدسة'], s2:['color looks','لونًا'], s3:['frames','إطارات'], s4:['uploads','رفع للصور'],
+  lenses_h:['Six kinds of lenses','ستة أنواع من العدسات'],
+  lenses_sub:['Mix one lens with a color look and a frame. Every effect is drawn on the phone by a fast C++ engine, so it keeps up with the live camera.','اجمع عدسة مع لون وإطار. كل تأثير يُرسم على الجوال بمحرك C++ سريع يواكب الكاميرا المباشرة.'],
+  c1:['Face stickers','ملصقات الوجه'], c1d:['31 stickers that follow your face: animal ears, crowns, halos, glasses, hats, hearts and confetti that bursts when you open your mouth.','31 ملصقًا يتبع وجهك: آذان حيوانات وتيجان وهالات ونظارات وقبعات وقلوب وكونفيتي ينطلق حين تفتح فمك.'],
+  c2:['Funny faces','وجوه مضحكة'], c2d:['15 face warps: big eyes, mini face, balloon head, alien, long nose, chipmunk cheeks, jelly wobble, mirror face and a two-person face swap.','15 تشويهًا: عيون كبيرة ووجه صغير ورأس بالون وفضائي وأنف طويل وخدود السنجاب وجيلي ووجه متماثل وتبديل وجهين.'],
+  c3:['Beauty','الجمال'], c3d:['Soft skin, glow up, velvet matte and sun kissed, plus a beauty slider that works with any face sticker.','بشرة ناعمة وإشراقة ومخملي ولمسة شمس، مع شريط تجميل يعمل مع أي ملصق وجه.'],
+  c4:['Cartoon and art','كرتون وفن'], c4d:['16 styles: toon, anime pastel, comic book, clay, pencil sketch, oil paint, watercolor, pop grid, 8-bit, neon lines and more.','16 نمطًا: كرتون وأنمي وكوميكس وصلصال ورصاص وزيتي ومائي وبوب آرت و8 بت وخطوط نيون وغيرها.'],
+  c5:['Fun and retro','مرح وقديم'], c5d:['22 looks: fisheye, funhouse, kaleido, heat and night vision, X-ray, glitch, VHS tape, retro TV, old film, light leaks and warp speed.','22 مظهرًا: عين السمكة ومرآة الملاهي والمشكال والرؤية الحرارية والليلية والأشعة والتشويش وشريط الفيديو والتلفاز القديم والفيلم القديم وسرعة الضوء.'],
+  c6:['Backgrounds','الخلفيات'], c6d:['13 swaps that find you in the picture: portrait blur, color pop, outer space, sunset sea, synthwave, underwater, confetti, your own photo, neon outline, sticker me and echo clones.','13 خلفية تعرف مكانك في الصورة: تغبيش ولون انتقائي وفضاء وغروب وسينث ويف وتحت الماء وكونفيتي وصورتك الخاصة وحدود نيون وملصق ونسخ صدى.'],
+  screens_h:['See it in action','شاهده يعمل'], screens_sub:['These pictures come straight from the app, with the real effects applied.','هذه الصور من التطبيق مباشرة، بالتأثيرات الحقيقية.'],
+  share_h:['Save, share and edit again','احفظ وشارك وعدّل لاحقًا'],
+  share_sub:["Every photo lands in the app's own gallery first. Share it to any app, save it to your phone's Photos, export a PNG, or open it again and try another lens: the original is kept.",'تُحفظ كل صورة أولًا في معرض التطبيق. شاركها مع أي تطبيق، أو احفظها في صور الجوال، أو صدّرها PNG، أو افتحها لتجرب عدسة أخرى، فالأصل محفوظ.'],
+  f1:['Private by design','الخصوصية أولًا'], f1d:['Face and body detection runs on the phone with no internet. Your photos stay on your device until you share them.','كشف الوجه والجسم يعمل على الجوال بدون إنترنت. تبقى صورك على جهازك حتى تشاركها.'],
+  f2:['Fast native engine','محرك سريع'], f2d:['Effects run in C++ on several cores in the background, so the preview stays smooth while you switch lenses.','تعمل التأثيرات بلغة C++ على عدة أنوية في الخلفية، فتبقى المعاينة سلسة أثناء تبديل العدسات.'],
+  f3:['Arabic and English','عربي وإنجليزي'], f3d:['The whole app switches between Arabic and English, right to left included.','يتحول التطبيق كاملًا بين العربية والإنجليزية، مع الاتجاه من اليمين لليسار.'],
+  dl_h:['Download','التحميل'], dl_sub:['Free, with every lens included.','مجاني، بكل العدسات.'],
+  dl_apk:['Android (APK)','أندرويد (APK)'], dl_apk_d:['For Android 7 and later. Open the file on your phone to install it.','لأندرويد 7 فأحدث. افتح الملف على جوالك لتثبيته.'],
+  dl_win:['Windows','ويندوز'], dl_win_d:['Unzip and run. Live colors with your webcam, and every style on the photos you take or open.','فك الضغط وشغّل. ألوان مباشرة مع كاميرا الويب، وكل الأنماط على الصور التي تلتقطها أو تفتحها.'],
+  dl_play:['Google Play','جوجل بلاي'], dl_play_d:['Coming soon to the Play Store.','قريبًا على متجر بلاي.'],
+  faq_h:['Questions','أسئلة شائعة'],
+  q1:['Do my photos get uploaded?','هل تُرفع صوري؟'], a1:['No. Everything, including finding your face and body, happens on the phone. Nothing is sent anywhere until you choose to share.','لا. كل شيء، بما فيه كشف الوجه والجسم، يحدث على الجوال. لا يُرسل شيء حتى تختار المشاركة.'],
+  q2:['Why do some lenses say they need the Android app?','لماذا تقول بعض العدسات إنها تحتاج تطبيق أندرويد؟'], a2:['Face stickers, funny faces and background swaps use face and body detection that runs on Android. On Windows you get live color looks and every cartoon, art and retro style on your photos.','ملصقات الوجه والوجوه المضحكة والخلفيات تستخدم كشف الوجه والجسم الذي يعمل على أندرويد. على ويندوز تحصل على الألوان المباشرة وكل أنماط الكرتون والفن والقديم على صورك.'],
+  q3:['Can I change the effect after taking the photo?','هل أستطيع تغيير التأثير بعد الالتقاط؟'], a3:['Yes. Open the photo in the gallery and tap Edit. The untouched original is kept, so you can try any lens, color or frame again.','نعم. افتح الصورة في المعرض واضغط تعديل. الأصل محفوظ، فتستطيع تجربة أي عدسة أو لون أو إطار.'],
+  q4:['Does it work without internet?','هل يعمل بدون إنترنت؟'], a4:['Yes, the camera, every effect and the gallery work fully offline.','نعم، الكاميرا وكل التأثيرات والمعرض تعمل بلا إنترنت.'],
+  foot:['Quantum FX Camera is made by Quantum Billing.','كوانتم كاميرا FX من إنتاج كوانتم بيلنج.'], privacy:['Privacy policy','سياسة الخصوصية'], qb:['Quantum Billing','كوانتم بيلنج'],
+};
+const SHOTS = [['lens','Face stickers','ملصقات الوجه'],['funny','Funny faces','وجوه مضحكة'],['cartoon','Cartoon','كرتون'],['background','Backgrounds','الخلفيات'],['colors','Color looks','الألوان'],['effects','All effects','كل التأثيرات'],['gallery','Gallery','المعرض'],['share','Share and save','المشاركة والحفظ'],['editor','Edit again','التعديل']];
+function apply(ar) {
+  const i = ar ? 1 : 0;
+  document.documentElement.lang = ar ? 'ar' : 'en';
+  document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v) e.textContent = v[i]; });
+  document.getElementById('lang').textContent = ar ? 'English' : 'العربية';
+  document.getElementById('qb').href = ar ? 'https://www.quantum-billing.com/ar/' : 'https://www.quantum-billing.com/en';
+  const L = ar ? 'ar' : 'en';
+  document.querySelectorAll('[data-shot]').forEach(e => e.src = `screenshots/small/${L}-${e.dataset.shot}.jpg`);
+  document.getElementById('shots').innerHTML = SHOTS.map(s => `<figure><a href="screenshots/${L}-${s[0]}.jpg"><img loading="lazy" src="screenshots/small/${L}-${s[0]}.jpg" alt="${s[i+1]}"></a><figcaption>${s[i+1]}</figcaption></figure>`).join('');
+  try { localStorage.setItem('fxcam_lang', L); } catch (e) {}
+}
+let ar = false;
+try { ar = localStorage.getItem('fxcam_lang') === 'ar' || (!localStorage.getItem('fxcam_lang') && navigator.language.startsWith('ar')); } catch (e) {}
+document.getElementById('lang').onclick = () => { ar = !ar; apply(ar); };
+apply(ar);
+</script>
+</body>
+</html>
