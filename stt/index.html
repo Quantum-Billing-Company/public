@@ -423,7 +423,7 @@ lb.addEventListener('touchend', e => {
 });
 
 
-const AVAIL = [];
+const AVAIL = ["ar-about", "ar-home", "ar-keyboard", "ar-voice-input", "ar-voice-note", "en-about", "en-home", "en-keyboard", "en-voice-input", "en-voice-note"];
 {
   const q = new URLSearchParams(location.search).get('lang');
   let saved = null; try { saved = localStorage.getItem('qstt_lang'); } catch (e) {}
