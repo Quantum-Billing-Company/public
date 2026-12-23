@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Airforce: tilt your phone to fly a fighter jet</title>
+<meta name="description" content="Quantum Airforce is a free jet combat game for Android. Tilt your phone to fly over sunlit islands, dogfight enemy pilots trained by the game's own AI, stop bombers and fly through rings in 12 missions, in Arabic and English, fully offline.">
+<meta property="og:title" content="Quantum Airforce">
+<meta property="og:description" content="Tilt your phone to fly. 12 missions, 3 jets, enemy pilots trained by AI, and islands from dawn to dusk. Free, offline, no ads.">
+<meta property="og:image" content="https://quantum-billing-company.github.io/public/airforce/screenshots/small/en-dogfight.jpg">
+<meta name="theme-color" content="#08111F">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --pink:#FF6A3D; --orange:#FFA23A; --violet:#2B7BFF; --sky:#38D6F0; --lime:#3BD67F; --sun:#FFC21A; --night:#08111F; --ink:#0E1A2E; --text:#EEF5FF; --muted:#A9BBD3; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; background:var(--night); color:var(--text); line-height:1.6; }
+  a { color:var(--sky); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 20px; }
+  nav { position:sticky; top:0; z-index:10; background:rgba(8,17,31,.88); backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,.08); }
+  nav .wrap { display:flex; align-items:center; gap:14px; height:62px; }
+  nav img { width:36px; height:36px; border-radius:10px; }
+  nav b { flex:1; font-size:18px; }
+  nav .links a { color:#fff; opacity:.85; text-decoration:none; margin-inline-start:18px; font-size:15px; }
+  .lang { font:inherit; font-size:14px; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:5px 14px; cursor:pointer; }
+  .grad { background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  header { padding:60px 0 70px; background:radial-gradient(circle at 15% 20%,rgba(43,123,255,.35),transparent 40%),radial-gradient(circle at 85% 30%,rgba(56,214,240,.25),transparent 40%),radial-gradient(circle at 60% 90%,rgba(255,162,58,.22),transparent 45%); }
+  .hero { display:grid; grid-template-columns:1.05fr 1fr; gap:40px; align-items:center; }
+  h1 { font-size:clamp(32px,5vw,54px); line-height:1.1; margin:12px 0 16px; }
+  .pill { display:inline-block; border-radius:999px; padding:5px 14px; font-size:14px; font-weight:600; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25); }
+  .lead { font-size:19px; color:var(--muted); max-width:560px; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+  .btn { display:inline-block; padding:13px 24px; border-radius:999px; font-weight:700; text-decoration:none; color:#fff; }
+  .btn.main { background:linear-gradient(90deg,var(--pink),var(--orange)); box-shadow:0 10px 30px rgba(255,106,61,.35); }
+  .btn.ghost { border:1px solid rgba(255,255,255,.35); }
+  .phones { display:flex; gap:14px; justify-content:center; }
+  .phones img { width:44%; max-width:250px; border-radius:26px; box-shadow:0 20px 50px rgba(0,0,0,.5); border:2px solid rgba(255,255,255,.12); }
+  .phones img:nth-child(2) { margin-top:46px; }
+  section { padding:64px 0; }
+  h2 { font-size:clamp(26px,3.6vw,38px); margin:0 0 10px; }
+  .sub { color:var(--muted); margin:0 0 30px; max-width:720px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:34px; }
+  .stat { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:16px; text-align:center; }
+  .stat b { display:block; font-size:30px; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card { border-radius:22px; padding:22px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); }
+  .card .dot { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-size:22px; margin-bottom:12px; }
+  .card h3 { margin:0 0 6px; font-size:19px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .tags span { font-size:12px; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.08); color:#e3eeff; }
+  .shots { display:flex; gap:14px; overflow-x:auto; padding-bottom:12px; scroll-snap-type:x mandatory; }
+  .shots figure { margin:0; flex:0 0 220px; scroll-snap-align:start; }
+  .shots img { width:100%; border-radius:22px; border:2px solid rgba(255,255,255,.1); }
+  .shots figcaption { text-align:center; font-size:14px; color:var(--muted); margin-top:6px; }
+  .dl { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .dl a { display:block; text-decoration:none; color:#fff; padding:22px; border-radius:22px; background:linear-gradient(135deg,rgba(43,123,255,.35),rgba(56,214,240,.2)); border:1px solid rgba(255,255,255,.15); }
+  .dl a[aria-disabled] { opacity:.6; pointer-events:none; background:rgba(255,255,255,.05); }
+  .dl b { display:block; font-size:19px; margin-bottom:4px; }
+  .dl span { color:var(--muted); font-size:15px; }
+  details { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:14px 18px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:700; }
+  details p { color:var(--muted); margin:10px 0 0; }
+  footer { padding:34px 0 50px; color:var(--muted); font-size:14px; border-top:1px solid rgba(255,255,255,.08); }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; }
+  @media (max-width:880px) { .hero,.cards,.dl { grid-template-columns:1fr; } .stats { grid-template-columns:repeat(2,1fr); } nav .links { display:none; } }
+  .heroimg { position:relative; }
+  .heroimg img { width:100%; border-radius:20px; box-shadow:0 24px 60px rgba(0,0,0,.55); border:2px solid rgba(255,255,255,.12); display:block; }
+  .heroimg img + img { position:absolute; width:52%; inset-inline-end:-18px; bottom:-38px; }
+  .shots { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; overflow:visible; }
+  .shots figure { margin:0; }
+  .shots img { width:100%; border-radius:16px; border:2px solid rgba(255,255,255,.1); display:block; }
+  .steps { counter-reset:s; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .steps div { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:18px; }
+  .steps div::before { counter-increment:s; content:counter(s); display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,var(--pink),var(--orange)); font-weight:800; margin-bottom:10px; }
+  .steps b { display:block; margin-bottom:4px; }
+  .steps span { color:var(--muted); font-size:15px; }
+  @media (max-width:880px) { .shots,.steps { grid-template-columns:1fr; } .heroimg img + img { display:none; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <img src="icon.png" alt="">
+    <b data-t="name">Quantum Airforce</b>
+    <span class="links">
+      <a href="#features" data-t="nav_features">Features</a>
+      <a href="#screens" data-t="nav_screens">Screens</a>
+      <a href="#download" data-t="nav_download">Download</a>
+      <a href="#faq" data-t="nav_faq">FAQ</a>
+    </span>
+    <button class="lang" id="lang">العربية</button>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <span class="pill" data-t="pill">Free · Android · Arabic and English · Offline</span>
+      <h1><span data-t="h1a">Tilt your phone.</span> <span class="grad" data-t="h1b">Win the skies.</span></h1>
+      <p class="lead" data-t="lead">Hold your phone like a control stick and fly a fighter jet over sunlit islands. Chase enemy pilots, stop bombers before they reach your base, and race through rings between the mountains.</p>
+      <div class="btns">
+        <a class="btn main" href="https://github.com/Quantum-Billing-Company/public/releases" data-t="btn_apk">Download for Android</a>
+        <a class="btn ghost" href="#screens" data-t="btn_more">See it fly</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b class="grad">12</b><span data-t="s1">missions</span></div>
+        <div class="stat"><b class="grad">3</b><span data-t="s2">jets</span></div>
+        <div class="stat"><b class="grad">6</b><span data-t="s3">times of day</span></div>
+        <div class="stat"><b class="grad">0</b><span data-t="s4">ads</span></div>
+      </div>
+    </div>
+    <div class="heroimg">
+      <img data-shot="dogfight" src="screenshots/small/en-dogfight.jpg" alt="Dogfight over the islands">
+      <img data-shot="bombers" src="screenshots/small/en-bombers.jpg" alt="Bombers at sunset">
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-t="feat_h">A real jet in your hands</h2>
+    <p class="sub" data-t="feat_sub">Everything is drawn by a fast C++ engine written for phones, so the islands, the sea and the sky stay smooth while you fly.</p>
+    <div class="cards">
+      <div class="card"><div class="dot" style="background:linear-gradient(135deg,#2B7BFF,#38D6F0)">📱</div><h3 data-t="c1">Fly by tilting</h3><p data-t="c1d">The phone's motion sensors turn your hands into the stick: tilt to bank, lean back to climb. Hold the phone any way you like and the game sets that as level. Prefer the screen? Switch to the touch stick.</p></div>
+      <div class="card"><div class="dot" style="background:linear-gradient(135deg,#FF6A3D,#FFA23A)">🧠</div><h3 data-t="c2">Pilots trained by AI</h3><p data-t="c2d">Enemy pilots learned to dogfight from thousands of practice battles in the game's own training program. They chase, break away from your missiles, drop flares, and get sharper as you get better.</p></div>
+      <div class="card"><div class="dot" style="background:linear-gradient(135deg,#3BD67F,#38D6F0)">🏝️</div><h3 data-t="c3">Islands and open sea</h3><p data-t="c3d">Mountains, forests, beaches and snowy peaks rise from a clear sea that sparkles in the sun, with clouds you can fly through and soft shadows on the hills.</p></div>
+      <div class="card"><div class="dot" style="background:linear-gradient(135deg,#FFC21A,#FF6A3D)">🌅</div><h3 data-t="c4">Dawn to dusk</h3><p data-t="c4d">Six times of day, from a pink dawn and bright noon to a golden sunset and a starry dusk, each with its own light, haze and sun glare.</p></div>
+      <div class="card"><div class="dot" style="background:linear-gradient(135deg,#2B7BFF,#7B5CFF)">✈️</div><h3 data-t="c5">Three jets</h3><p data-t="c5d">Sirocco, a balanced delta wing with fast rolls; Haboob, a heavy twin engine with thick armor; and Nimbus, light and agile with the tightest turns.</p></div>
+      <div class="card"><div class="dot" style="background:linear-gradient(135deg,#FF6A3D,#FF3D7F)">💥</div><h3 data-t="c6">Guns, missiles and flares</h3><p data-t="c6d">Lock on and fire heat-seeking missiles, line up the gun sight for a close pass, and drop flares when a missile warning sounds. Afterburner flames, vapor trails and explosions light up the sky.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-t="modes_h">Four ways to fly</h2>
+    <p class="sub" data-t="modes_sub">Start with the campaign, then come back for a high score or a calm flight.</p>
+    <div class="steps">
+      <div><b data-t="m1">Campaign</b><span data-t="m1d">12 missions: training rings, drone swarms, coastal patrols, radar raids, sunset bomber intercepts, a night raid, a storm front and a duel with an enemy ace. Earn up to three stars on each.</span></div>
+      <div><b data-t="m2">Dogfight Arena</b><span data-t="m2d">Endless waves of enemy fighters that get tougher each round. How long can you last?</span></div>
+      <div><b data-t="m3">Ring Challenge</b><span data-t="m3d">18 rings through the valleys against the clock. Missed rings add seconds.</span></div>
+      <div><b data-t="m4">Free Flight</b><span data-t="m4d">Pick a jet and a time of day and fly anywhere over the islands, with nobody shooting at you.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2 data-t="screens_h">See it in action</h2>
+    <p class="sub" data-t="screens_sub">These pictures come straight from the game.</p>
+    <div class="shots" id="shots"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-t="extra_h">Made for your phone</h2>
+    <div class="cards">
+      <div class="card"><h3 data-t="f1">Easy or Pro</h3><p data-t="f1d">Easy mode holds your height and turns smoothly for you. Pro mode gives you the full jet: roll, pull and stall it yourself.</p></div>
+      <div class="card"><h3 data-t="f2">Feel every hit</h3><p data-t="f2d">Engine roar, wind rush, gunfire and lock tones, with short vibrations when you fire and when you take a hit.</p></div>
+      <div class="card"><h3 data-t="f3">Arabic and English</h3><p data-t="f3d">Every screen and radio call switches between Arabic and English, right to left included.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2 data-t="dl_h">Download</h2>
+    <p class="sub" data-t="dl_sub">Free, with every mission and jet included. No ads, no accounts, no internet needed.</p>
+    <div class="dl">
+      <a href="https://github.com/Quantum-Billing-Company/public/releases"><b data-t="dl_apk">Android (APK)</b><span data-t="dl_apk_d">For Android 8 and later. Open the file on your phone to install it.</span></a>
+      <a href="#download" aria-disabled="true"><b data-t="dl_play">Google Play</b><span data-t="dl_play_d">Coming soon to the Play Store.</span></a>
+      <a href="privacy.html"><b data-t="dl_priv">Privacy</b><span data-t="dl_priv_d">The game collects nothing. Read the short policy.</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 data-t="faq_h">Questions</h2>
+    <details><summary data-t="q1">How do I hold the phone?</summary><p data-t="a1">Hold it sideways like a game controller, in whatever position is comfortable. Before each flight the game asks you to hold still and tap, and that position becomes level flight. Tilt left or right to bank and tip the top edge toward you to climb.</p></details>
+    <details><summary data-t="q2">My phone has no motion sensor. Can I still play?</summary><p data-t="a2">Yes. Choose Touch stick in Settings and steer with your thumb instead.</p></details>
+    <details><summary data-t="q3">Does it need the internet?</summary><p data-t="a3">No. The whole game, including the AI pilots, runs on your phone. It does not even ask for internet access.</p></details>
+    <details><summary data-t="q4">Which phones does it run on?</summary><p data-t="a4">Android 8 or later with OpenGL ES 3.0, which covers almost every phone from the last several years. If it feels slow, set Graphics to Medium or Low in Settings.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot">Quantum Airforce is made by Quantum Billing.</span>
+    <span><a href="privacy.html" data-t="privacy">Privacy policy</a> · <a id="qb" href="https://www.quantum-billing.com/en" data-t="qb">Quantum Billing</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></span>
+  </div>
+</footer>
+
+<script>
+const T = {
+  name:['Quantum Airforce','كوانتم إيرفورس'], nav_features:['Features','المزايا'], nav_screens:['Screens','الشاشات'], nav_download:['Download','التحميل'], nav_faq:['FAQ','أسئلة شائعة'],
+  pill:['Free · Android · Arabic and English · Offline','مجانية · أندرويد · عربي وإنجليزي · بدون إنترنت'],
+  h1a:['Tilt your phone.','أمِل هاتفك.'], h1b:['Win the skies.','واحكم السماء.'],
+  lead:['Hold your phone like a control stick and fly a fighter jet over sunlit islands. Chase enemy pilots, stop bombers before they reach your base, and race through rings between the mountains.','أمسك هاتفك كعصا التحكم وقُد طائرة مقاتلة فوق جزر مشمسة. طارد طياري العدو، وأوقف القاذفات قبل أن تصل إلى قاعدتك، وانطلق عبر الحلقات بين الجبال.'],
+  btn_apk:['Download for Android','تحميل لأندرويد'], btn_more:['See it fly','شاهدها تطير'],
+  s1:['missions','مهمة'], s2:['jets','طائرات'], s3:['times of day','أوقات للنهار'], s4:['ads','إعلانات'],
+  feat_h:['A real jet in your hands','طائرة حقيقية بين يديك'],
+  feat_sub:['Everything is drawn by a fast C++ engine written for phones, so the islands, the sea and the sky stay smooth while you fly.','كل شيء يُرسم بمحرك C++ سريع صُمم للهواتف، فتبقى الجزر والبحر والسماء سلسة أثناء الطيران.'],
+  c1:['Fly by tilting','طِر بإمالة الهاتف'], c1d:["The phone's motion sensors turn your hands into the stick: tilt to bank, lean back to climb. Hold the phone any way you like and the game sets that as level. Prefer the screen? Switch to the touch stick.",'حساسات الحركة في الهاتف تجعل يديك عصا التحكم: أمِل لتنعطف، وأرجعه للخلف لتصعد. أمسك الهاتف بالوضع المريح لك وستعتبره اللعبة وضع الطيران المستوي. تفضّل الشاشة؟ اختر عصا اللمس.'],
+  c2:['Pilots trained by AI','طيارون دربهم الذكاء الاصطناعي'], c2d:["Enemy pilots learned to dogfight from thousands of practice battles in the game's own training program. They chase, break away from your missiles, drop flares, and get sharper as you get better.",'تعلّم طيارو العدو القتال الجوي من آلاف المعارك التدريبية في برنامج التدريب الخاص باللعبة. يطاردونك ويراوغون صواريخك ويطلقون الشعلات، ويزدادون مهارة كلما تحسّنت.'],
+  c3:['Islands and open sea','جزر وبحر مفتوح'], c3d:['Mountains, forests, beaches and snowy peaks rise from a clear sea that sparkles in the sun, with clouds you can fly through and soft shadows on the hills.','جبال وغابات وشواطئ وقمم ثلجية ترتفع من بحر صافٍ يتلألأ تحت الشمس، مع غيوم تطير عبرها وظلال ناعمة على التلال.'],
+  c4:['Dawn to dusk','من الفجر إلى الغسق'], c4d:['Six times of day, from a pink dawn and bright noon to a golden sunset and a starry dusk, each with its own light, haze and sun glare.','ستة أوقات للنهار، من فجر وردي وظهيرة مشرقة إلى غروب ذهبي وغسق بالنجوم، لكلٍ منها ضوؤه وضبابه ووهج شمسه.'],
+  c5:['Three jets','ثلاث طائرات'], c5d:['Sirocco, a balanced delta wing with fast rolls; Haboob, a heavy twin engine with thick armor; and Nimbus, light and agile with the tightest turns.','سيروكو بجناح دلتا متوازن ودوران سريع، وهبوب الثقيلة بمحركين ودرع سميك، ونيمبوس الخفيفة الرشيقة صاحبة أحدّ انعطاف.'],
+  c6:['Guns, missiles and flares','رشاش وصواريخ وشعلات'], c6d:['Lock on and fire heat-seeking missiles, line up the gun sight for a close pass, and drop flares when a missile warning sounds. Afterburner flames, vapor trails and explosions light up the sky.','اقفل على الهدف وأطلق صواريخ حرارية، واضبط منظار الرشاش في المرور القريب، وأطلق الشعلات عند سماع تحذير الصاروخ. لهب الحارق اللاحق وخطوط البخار والانفجارات تضيء السماء.'],
+  modes_h:['Four ways to fly','أربعة أنماط للطيران'], modes_sub:['Start with the campaign, then come back for a high score or a calm flight.','ابدأ بالحملة، ثم عُد لتحقيق أعلى نتيجة أو لرحلة هادئة.'],
+  m1:['Campaign','الحملة'], m1d:['12 missions: training rings, drone swarms, coastal patrols, radar raids, sunset bomber intercepts, a night raid, a storm front and a duel with an enemy ace. Earn up to three stars on each.','12 مهمة: حلقات تدريب وأسراب طائرات مسيّرة ودوريات ساحلية وغارات على الرادار واعتراض قاذفات عند الغروب وغارة ليلية وجبهة عاصفة ومبارزة مع طيار العدو البارع. اكسب حتى ثلاث نجوم في كل مهمة.'],
+  m2:['Dogfight Arena','ساحة الاشتباك'], m2d:['Endless waves of enemy fighters that get tougher each round. How long can you last?','موجات لا تنتهي من مقاتلات العدو تزداد صعوبة في كل جولة. إلى متى ستصمد؟'],
+  m3:['Ring Challenge','تحدي الحلقات'], m3d:['18 rings through the valleys against the clock. Missed rings add seconds.','18 حلقة عبر الوديان في سباق مع الوقت. كل حلقة تفوتك تضيف ثوانٍ.'],
+  m4:['Free Flight','طيران حر'], m4d:['Pick a jet and a time of day and fly anywhere over the islands, with nobody shooting at you.','اختر طائرة ووقتًا من النهار وطِر أينما شئت فوق الجزر، دون أن يطلق عليك أحد النار.'],
+  screens_h:['See it in action','شاهدها تعمل'], screens_sub:['These pictures come straight from the game.','هذه الصور من اللعبة مباشرة.'],
+  extra_h:['Made for your phone','صُممت لهاتفك'],
+  f1:['Easy or Pro','سهل أو محترف'], f1d:['Easy mode holds your height and turns smoothly for you. Pro mode gives you the full jet: roll, pull and stall it yourself.','النمط السهل يحافظ على ارتفاعك وينعطف بسلاسة. النمط المحترف يمنحك الطائرة كاملة: دوّرها واسحبها وتحكم بها بنفسك.'],
+  f2:['Feel every hit','اشعر بكل إصابة'], f2d:['Engine roar, wind rush, gunfire and lock tones, with short vibrations when you fire and when you take a hit.','هدير المحرك واندفاع الرياح وصوت الرشاش ونغمات القفل، مع اهتزازات قصيرة عند الإطلاق وعند الإصابة.'],
+  f3:['Arabic and English','عربي وإنجليزي'], f3d:['Every screen and radio call switches between Arabic and English, right to left included.','كل الشاشات ورسائل اللاسلكي تتحول بين العربية والإنجليزية، مع الاتجاه من اليمين لليسار.'],
+  dl_h:['Download','التحميل'], dl_sub:['Free, with every mission and jet included. No ads, no accounts, no internet needed.','مجانية، بكل المهمات والطائرات. بلا إعلانات ولا حسابات ولا حاجة للإنترنت.'],
+  dl_apk:['Android (APK)','أندرويد (APK)'], dl_apk_d:['For Android 8 and later. Open the file on your phone to install it.','لأندرويد 8 فأحدث. افتح الملف على هاتفك لتثبيته.'],
+  dl_play:['Google Play','جوجل بلاي'], dl_play_d:['Coming soon to the Play Store.','قريبًا على متجر بلاي.'],
+  dl_priv:['Privacy','الخصوصية'], dl_priv_d:['The game collects nothing. Read the short policy.','اللعبة لا تجمع أي بيانات. اقرأ السياسة المختصرة.'],
+  faq_h:['Questions','أسئلة شائعة'],
+  q1:['How do I hold the phone?','كيف أمسك الهاتف؟'], a1:['Hold it sideways like a game controller, in whatever position is comfortable. Before each flight the game asks you to hold still and tap, and that position becomes level flight. Tilt left or right to bank and tip the top edge toward you to climb.','أمسكه بالعرض كذراع الألعاب بالوضع المريح لك. قبل كل رحلة تطلب منك اللعبة الثبات ثم اللمس، فيصبح ذلك الوضع هو الطيران المستوي. أمِله يمينًا أو يسارًا لتنعطف، وأمِل الحافة العلوية نحوك لتصعد.'],
+  q2:['My phone has no motion sensor. Can I still play?','هاتفي بلا حساس حركة. هل أستطيع اللعب؟'], a2:['Yes. Choose Touch stick in Settings and steer with your thumb instead.','نعم. اختر عصا اللمس من الإعدادات ووجّه الطائرة بإبهامك.'],
+  q3:['Does it need the internet?','هل تحتاج إلى الإنترنت؟'], a3:['No. The whole game, including the AI pilots, runs on your phone. It does not even ask for internet access.','لا. اللعبة كلها، بما فيها طيارو الذكاء الاصطناعي، تعمل على هاتفك، ولا تطلب حتى إذن الوصول إلى الإنترنت.'],
+  q4:['Which phones does it run on?','على أي هواتف تعمل؟'], a4:['Android 8 or later with OpenGL ES 3.0, which covers almost every phone from the last several years. If it feels slow, set Graphics to Medium or Low in Settings.','أندرويد 8 فأحدث مع OpenGL ES 3.0، وهذا يشمل تقريبًا كل الهواتف من السنوات الأخيرة. إن شعرت بالبطء اختر الرسوميات متوسطة أو منخفضة من الإعدادات.'],
+  foot:['Quantum Airforce is made by Quantum Billing.','كوانتم إيرفورس من إنتاج كوانتم بيلنج.'], privacy:['Privacy policy','سياسة الخصوصية'], qb:['Quantum Billing','كوانتم بيلنج'],
+};
+const SHOTS = [['dogfight','Dogfight','اشتباك جوي'],['missile','Missile lock','قفل الصاروخ'],['bombers','Sunset bombers','قاذفات الغروب'],['explosion','Splash one','إصابة مؤكدة'],['cockpit','Cockpit view','منظر قمرة القيادة'],['night','Night raid','الغارة الليلية'],['rings','Ring Challenge','تحدي الحلقات'],['title','Title screen','الشاشة الرئيسية'],['campaign','Campaign','الحملة'],['hangar','Hangar','الحظيرة'],['settings','Settings','الإعدادات']];
+function apply(ar) {
+  const i = ar ? 1 : 0;
+  document.documentElement.lang = ar ? 'ar' : 'en';
+  document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v) e.textContent = v[i]; });
+  document.getElementById('lang').textContent = ar ? 'English' : 'العربية';
+  document.getElementById('qb').href = ar ? 'https://www.quantum-billing.com/ar/' : 'https://www.quantum-billing.com/en';
+  const L = ar ? 'ar' : 'en';
+  document.querySelectorAll('[data-shot]').forEach(e => e.src = `screenshots/small/${L}-${e.dataset.shot}.jpg`);
+  document.getElementById('shots').innerHTML = SHOTS.map(s => `<figure><a href="screenshots/${L}-${s[0]}.jpg"><img loading="lazy" src="screenshots/small/${L}-${s[0]}.jpg" alt="${s[i+1]}"></a><figcaption>${s[i+1]}</figcaption></figure>`).join('');
+  try { localStorage.setItem('airforce_lang', L); } catch (e) {}
+}
+let ar = false;
+try { ar = localStorage.getItem('airforce_lang') === 'ar' || (!localStorage.getItem('airforce_lang') && navigator.language.startsWith('ar')); } catch (e) {}
+document.getElementById('lang').onclick = () => { ar = !ar; apply(ar); };
+apply(ar);
+</script>
+</body>
+</html>
