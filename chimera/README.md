@@ -8,6 +8,8 @@ Modern Standard Arabic: type Arabic in **Speak** or **Sing**, with or without ta
 
 - It needs a secure (https) page for its audio, which this site is.
 - **AR** in the language buttons gives Arabic examples.
+- **تشكيل**, beside the other buttons when the box holds Arabic, fills the vowel marks into the box
+  so you can check and fix them before playing.
 
 ## Credits and licence
 
@@ -18,4 +20,5 @@ its diacritizer were added by Quantum Billing in the fork github.com/Quantum-Bil
 
 Bundled files keep their own licences: the CMU Pronouncing Dictionary (`data/CMUDICT-LICENSE.txt`),
 the Mandarin readings (`data/MANDARIN-PINYIN-LICENSE.txt`) and the fonts (`fonts/`). The Arabic
-diacritizer was trained on the cleaned Tashkeela data of Fadel et al. (MIT).
+diacritizer was trained on the cleaned Tashkeela data of Fadel et al. (MIT) and on FLEURS sentences
+(Google, CC BY 4.0) voweled by CATT (Abjad AI, Apache 2.0).
