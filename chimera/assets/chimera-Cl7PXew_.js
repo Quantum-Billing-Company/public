@@ -1,1 +1,0 @@
-var e=new URL(`chimera-KtIDe1CG.wasm`,import.meta.url).href;export{e as default};
