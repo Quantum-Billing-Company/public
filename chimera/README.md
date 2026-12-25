@@ -8,6 +8,8 @@ Modern Standard Arabic: type Arabic in **Speak** or **Sing**, with or without ta
 
 - It needs a secure (https) page for its audio, which this site is.
 - **AR** in the language buttons gives Arabic examples.
+- The voice is cleaner and less breathy than the first builds: the vocal folds close with a short
+  leak-shut tail, and their turbulence follows each airflow pulse.
 - **تشكيل**, beside the other buttons when the box holds Arabic, fills the vowel marks into the box
   so you can check and fix them before playing.
 
