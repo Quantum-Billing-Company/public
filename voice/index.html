@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Voice: offline voice commands for Android, in Arabic and English</title>
+<meta name="description" content="Quantum Voice is a free voice assistant for Android. Say your wake word, then open apps, call, text, scroll, change the volume and more than 60 other commands, in Arabic and English. Runs on the phone with no internet.">
+<meta property="og:title" content="Quantum Voice: say it, and your phone does it">
+<meta property="og:description" content="Free, offline and private voice commands for Android, in Arabic and English.">
+<meta property="og:image" content="https://quantum-billing-company.github.io/public/voice/icon.png">
+<meta name="theme-color" content="#134E4A">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --blue: #0F766E; --blue2: #2DD4BF; --deep: #1E1B4B; --ink: #13232A; --muted: #55666C; --bg: #F0F7F6; --line: #DCEAE8; --saffron: #F2B33D; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; color: var(--ink); background: #fff; line-height: 1.65; }
+  [dir=rtl] body { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", system-ui, sans-serif; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top bar: stays on top while scrolling */
+  nav.bar { position: sticky; top: 0; z-index: 20; background: rgba(19,35,50,.94); backdrop-filter: blur(8px); color: #fff; }
+  nav.bar .wrap { display: flex; align-items: center; gap: 12px; height: 62px; }
+  nav.bar img { width: 36px; height: 36px; border-radius: 10px; }
+  nav.bar b { font-size: 18px; flex: 1; white-space: nowrap; }
+  nav.bar a { color: #fff; text-decoration: none; opacity: .88; font-size: 15px; }
+  nav.bar a:hover { opacity: 1; }
+  .links { display: flex; gap: 20px; }
+  .lang { font: inherit; font-size: 14px; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .lang:hover { background: rgba(255,255,255,.26); }
+
+  header.hero { background: radial-gradient(circle at 12% 20%, rgba(255,255,255,.16) 0 70px, transparent 71px), radial-gradient(circle at 88% 12%, rgba(255,255,255,.12) 0 40px, transparent 41px), radial-gradient(circle at 70% 88%, rgba(255,255,255,.1) 0 90px, transparent 91px), linear-gradient(160deg, var(--deep), #134E4A 45%, var(--blue) 75%, #14B8A6); color: #fff; padding: 56px 0 78px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
+  .pill { display: inline-block; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 4px 14px; font-size: 14px; margin-bottom: 16px; }
+  h1 { font-size: 46px; line-height: 1.18; margin: 0 0 16px; }
+  .lead { font-size: 19px; opacity: .93; margin: 0 0 26px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; background: #fff; color: var(--blue); font-weight: 600; text-decoration: none; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .btn.solid { background: var(--blue); color: #fff; }
+  .btn.gold { background: var(--saffron); color: #3A2600; }
+  .btn.line { background: #fff; color: var(--blue); border: 1px solid var(--line); }
+  .hero-shot { border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.35); width: 100%; display: block; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; font-size: 15px; opacity: .92; padding: 0; list-style: none; }
+  .facts li::before { content: "✓"; margin-inline-end: 7px; font-weight: 700; color: var(--saffron); }
+
+  section { padding: 68px 0; scroll-margin-top: 60px; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 32px; margin: 0 0 10px; line-height: 1.3; }
+  .sub { color: var(--muted); font-size: 17px; margin: 0 0 32px; max-width: 780px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .feature { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 20px; transition: box-shadow .2s, transform .2s; }
+  .feature:hover { box-shadow: 0 10px 28px rgba(20,32,46,.08); transform: translateY(-2px); }
+  .feature i { display: block; width: 42px; height: 42px; border-radius: 50%; margin-bottom: 12px; }
+  .feature h3 { margin: 0 0 6px; font-size: 17px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .gallery figure, .phones figure { margin: 0; }
+  .gallery figure { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .gallery img { width: 100%; display: block; }
+  .gallery figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); }
+  .prints { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+  .phones figure { text-align: center; }
+  .phones img { width: 100%; border-radius: 22px; border: 6px solid #1b2430; display: block; }
+  .phones figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  a.zoom { display: block; cursor: zoom-in; position: relative; }
+  a.zoom::after { content: "⤢"; position: absolute; top: 10px; inset-inline-end: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(15,27,43,.6); color: #fff;
+                  display: flex; align-items: center; justify-content: center; font-size: 17px; opacity: 0; transition: opacity .2s; }
+  a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+  .steps li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; padding-inline-start: 60px; position: relative; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; inset-inline-start: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%;
+                      background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+  .tabs button { font: inherit; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .tabs button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+  code { direction: ltr; unicode-bidi: isolate; background: #DDF1EE; padding: 1px 6px; border-radius: 6px; }
+
+  .dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .dl a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-decoration: none; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .dl a:hover { border-color: var(--blue); box-shadow: 0 10px 28px rgba(15,118,110,.16); }
+  .dl b { display: block; font-size: 17px; color: var(--blue); margin-bottom: 4px; }
+  .dl span { color: var(--muted); font-size: 15px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  details p { margin: 0 0 14px; color: var(--muted); }
+
+  .qb { background: linear-gradient(135deg, #14123A, var(--deep) 55%, var(--blue)); color: #fff; }
+  .qb .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; }
+  .qb h2 { color: #fff; }
+  .qb .sub { color: #DCDDFB; }
+  .qb ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .qb li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+  .qb li small { display: block; font-weight: 400; color: #C3C6F7; font-size: 14px; margin-top: 2px; }
+  .qb .tag { display: inline-block; background: var(--saffron); color: #3A2600; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 12px; margin-bottom: 14px; }
+  @media (max-width: 860px) { .qb .wrap { grid-template-columns: 1fr; } .qb ul { grid-template-columns: 1fr; } }
+  footer { background: #14123A; color: #C3C6E3; padding: 36px 0; font-size: 15px; }
+  footer a { color: #fff; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 32px; justify-content: space-between; }
+
+  /* Image viewer */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(8,14,22,.94); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 56px 64px 20px; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: calc(100vh - 130px); border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; opacity: 0; transition: opacity .2s; }
+  .lb img.ready { opacity: 1; }
+  .lb .cap { color: #e6edf6; margin-top: 14px; font-size: 15px; text-align: center; }
+  .lb .count { color: #93a3b8; font-size: 13px; margin-inline-start: 10px; }
+  .lb button { position: absolute; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; border-radius: 50%; width: 46px; height: 46px; font-size: 22px; line-height: 1; }
+  .lb button:hover { background: rgba(255,255,255,.25); }
+  .lb .x { top: 12px; inset-inline-end: 14px; }
+  .lb .prev, .lb .next { top: 50%; transform: translateY(-50%); }
+  .lb .prev { left: 12px; } .lb .next { right: 12px; }
+  .lb .open-full { position: absolute; top: 22px; inset-inline-start: 18px; color: #b8c4d6; font-size: 14px; }
+  body.locked { overflow: hidden; }
+
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } h1 { font-size: 34px; } .links { display: none; } .gallery { grid-template-columns: 1fr; }
+                              .lb { padding: 56px 8px 16px; } .lb .prev, .lb .next { top: auto; bottom: 14px; transform: none; } }
+  .demo { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; max-width: 360px; margin: 0 auto; box-shadow: 0 24px 60px rgba(0,0,0,.28); color: var(--ink); }
+  .demo .bubble { background: #E7FFDB; border-radius: 14px; padding: 10px 14px; margin: 0 0 10px auto; max-width: 86%; font-size: 15px; }
+  .demo .bubble.ar { direction: rtl; text-align: right; }
+  .demo .kb { background: #EEF0FA; border-radius: 16px; padding: 14px; margin-top: 14px; text-align: center; }
+  .demo .mic { width: 64px; height: 64px; border-radius: 50%; background: var(--blue); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(15,118,110,.18); }
+  .demo .mic svg { width: 32px; height: 32px; fill: #fff; }
+  .demo small { display: block; color: var(--muted); margin-top: 8px; font-size: 13px; }
+
+
+  .cmds { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .cmd { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+  .cmd h3 { margin: 0 0 8px; font-size: 16px; color: var(--blue); }
+  .cmd ul { margin: 0; padding: 0; list-style: none; }
+  .cmd li { padding: 4px 0; border-top: 1px dashed var(--line); font-size: 15px; }
+  .cmd li:first-child { border-top: 0; }
+  .cmd li span { display: block; color: var(--muted); font-size: 14px; direction: rtl; text-align: start; unicode-bidi: plaintext; }
+  .wakes { display: flex; flex-wrap: wrap; gap: 10px; }
+  .wakes span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
+  .wakes span small { color: var(--muted); font-weight: 400; margin-inline-start: 6px; }
+  .demo .say { background: #DDF1EE; border-radius: 14px; padding: 10px 14px; margin: 0 0 10px; font-size: 15px; }
+  .demo .did { background: #F0F7F6; border: 1px solid var(--line); border-radius: 14px; padding: 8px 14px; margin: 0 0 14px auto; max-width: 86%; font-size: 14px; color: var(--muted); }
+  .demo .pillx { display: flex; align-items: center; gap: 10px; background: #13232A; color: #fff; border-radius: 999px; padding: 8px 14px; margin-top: 6px; font-size: 14px; }
+  .demo .pillx i { width: 28px; height: 28px; border-radius: 50%; background: var(--blue); display: inline-block; box-shadow: 0 0 0 6px rgba(45,212,191,.25); }
+</style>
+</head>
+<body>
+<nav class="bar">
+  <div class="wrap">
+    <img src="icon.png" alt="">
+    <b data-t="brand">Quantum Voice</b>
+    <div class="links">
+      <a href="#features" data-t="nav_features">Features</a>
+      <a href="#commands" data-t="nav_cmds">Commands</a>
+      <a href="#how" data-t="nav_how">Setup</a>
+      <a href="#download" data-t="nav_download">Download</a>
+      <a href="#faq" data-t="nav_faq">FAQ</a>
+    </div>
+    <button class="lang" id="lang" lang="ar">العربية</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill" data-t="pill">Free · Android · Works offline</span>
+      <h1 data-t="h1">Say it, and your phone does it.</h1>
+      <p class="lead" data-t="lead">Quantum Voice listens in the background for the wake word you pick, then opens apps, calls, texts, scrolls, turns the volume up and more than 60 other things, in Arabic and English. Speech is understood on the phone, so your voice never leaves it.</p>
+      <div class="btns">
+        <a class="btn gold" href="https://github.com/Quantum-Billing-Company/public/releases" data-t="btn_apk">Download for Android</a>
+        <a class="btn ghost" href="#commands" data-t="btn_more">What can I say?</a>
+      </div>
+      <ul class="facts">
+        <li data-t="fact1">No internet needed</li>
+        <li data-t="fact2">Arabic and English</li>
+        <li data-t="fact3">More than 60 commands</li>
+        <li data-t="fact4">Free, no ads, no account</li>
+      </ul>
+    </div>
+    <div id="hero-shot" class="phones" style="max-width:340px;margin:0 auto"></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-t="feat_h">Your phone, hands free</h2>
+    <p class="sub" data-t="feat_sub">Cooking, driving, or just across the room: say the wake word and what you want.</p>
+    <div class="features" id="features-list"></div>
+  </div>
+</section>
+
+<section id="wake" class="alt">
+  <div class="wrap">
+    <h2 data-t="wake_h">Pick your wake word</h2>
+    <p class="sub" data-t="wake_sub">Choose one or more. Each works in Arabic and English. Or turn the wake word off and start listening from the Quick Settings tile, the notification, or by pressing volume down twice.</p>
+    <div class="wakes" id="wakes"></div>
+  </div>
+</section>
+
+<section id="commands">
+  <div class="wrap">
+    <h2 data-t="cmd_h">What can I say?</h2>
+    <p class="sub" data-t="cmd_sub">A few examples. Say them your own way: a small model trained for this app understands many ways of saying each one, in both languages.</p>
+    <div class="cmds" id="cmds"></div>
+  </div>
+</section>
+
+<section id="screens" class="alt">
+  <div class="wrap">
+    <h2 data-t="phone_h">See it on the phone</h2>
+    <p class="sub" data-t="phone_sub">Click a picture to enlarge it.</p>
+    <div class="tabs" data-for="mobile"><button data-l="en">English</button><button data-l="ar">العربية</button></div>
+    <div class="phones" id="mobile"></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 data-t="how_h">Ready in a few minutes</h2>
+    <ol class="steps">
+      <li data-t="how_1">Install the app and download the speech model once (about 675 MB, Wi-Fi is best).</li>
+      <li data-t="how_2">Follow the setup guide. Each permission has a tick, and the app explains why it needs it and opens the right screen for you.</li>
+      <li data-t="how_3">Pick your wake word, and choose whether to listen all the time or only while charging.</li>
+      <li data-t="how_4">Say the wake word, wait for the small pill at the top, then say what you want.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="download" class="alt">
+  <div class="wrap">
+    <h2 data-t="dl_h">Download</h2>
+    <p class="sub" data-t="dl_sub">Free, with nothing locked. For 64-bit Android phones with Android 8 or later and 4 GB of memory or more.</p>
+    <div class="dl">
+      <a href="https://github.com/Quantum-Billing-Company/public/releases"><b data-t="dl_apk">Android (APK)</b><span data-t="dl_apk_d">Open the file on your phone to install it.</span></a>
+      <a href="#download" aria-disabled="true"><b data-t="dl_play">Google Play</b><span data-t="dl_play_d">Coming soon to the Play Store.</span></a>
+      <a href="../stt/"><b data-t="dl_stt">Quantum STT</b><span data-t="dl_stt_d">Our free offline voice keyboard, on the same speech engine.</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 data-t="faq_h">Questions and answers</h2>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<section id="quantum-billing" class="qb">
+  <div class="wrap">
+    <div>
+      <span class="tag" data-t="qb_tag">From the same team</span>
+      <h2 data-t="qb_h">Running a business? Try Quantum Billing</h2>
+      <p class="sub" data-t="qb_sub">Quantum Voice is a free gift from Quantum Billing. For invoices, full accounting, real estate, branches and users, Quantum Billing is the complete business system from the team behind this app.</p>
+      <div class="btns">
+        <a class="btn" data-href="qb" href="https://www.quantum-billing.com/en" data-t="qb_btn">Visit quantum-billing.com</a>
+      </div>
+    </div>
+    <ul>
+      <li data-t="qb_1">Invoices and VAT<small>ZATCA e-invoicing in Saudi Arabia</small></li>
+      <li data-t="qb_2">Full accounting<small>Accounts, journals and financial statements</small></li>
+      <li data-t="qb_3">Real estate<small>Rentals, installments and projects</small></li>
+      <li data-t="qb_4">Users and rights<small>Each employee with their own login</small></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span data-t="foot1">Quantum Voice, by Quantum Billing, LLC.</span><br><span data-t="foot2">Speech model: Cohere Transcribe 2.0 Nano by Cohere Labs, Apache 2.0.</span></div>
+    <div><a href="privacy.html" data-t="foot_privacy">Privacy policy</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></div>
+  </div>
+</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <a class="open-full" id="lb-full" target="_blank" rel="noopener" data-t="lb_full">Open full size</a>
+  <button class="x" id="lb-x" aria-label="Close">✕</button>
+  <button class="prev" id="lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" alt="">
+  <div class="cap"><span id="lb-cap"></span><span class="count" id="lb-count"></span></div>
+  <button class="next" id="lb-next" aria-label="Next">›</button>
+</div>
+
+<script>
+const T = {
+  brand: ['Quantum Voice', 'Quantum Voice'],
+  nav_features: ['Features', 'المزايا'], nav_cmds: ['Commands', 'الأوامر'], nav_how: ['Setup', 'الإعداد'], nav_download: ['Download', 'التحميل'], nav_faq: ['FAQ', 'أسئلة شائعة'],
+  pill: ['Free · Android · Works offline', 'مجاني · أندرويد · يعمل دون إنترنت'],
+  h1: ['Say it, and your phone does it.', 'قلها، وجوالك ينفّذ.'],
+  lead: ['Quantum Voice listens in the background for the wake word you pick, then opens apps, calls, texts, scrolls, turns the volume up and more than 60 other things, in Arabic and English. Speech is understood on the phone, so your voice never leaves it.',
+         'يستمع Quantum Voice في الخلفية لكلمة التنبيه التي تختارها، ثم يفتح التطبيقات ويتصل ويرسل الرسائل ويمرّر الشاشة ويرفع الصوت وأكثر من 60 أمراً آخر، بالعربية والإنجليزية. يُفهم الكلام على الجوال نفسه، فلا يغادره صوتك أبداً.'],
+  btn_apk: ['Download for Android', 'تحميل لأندرويد'], btn_more: ['What can I say?', 'ماذا أقول؟'],
+  fact1: ['No internet needed', 'لا يحتاج إلى إنترنت'], fact2: ['Arabic and English', 'العربية والإنجليزية'], fact3: ['More than 60 commands', 'أكثر من 60 أمراً'], fact4: ['Free, no ads, no account', 'مجاني، بلا إعلانات ولا حساب'],
+  feat_h: ['Your phone, hands free', 'جوالك دون أن تلمسه'],
+  feat_sub: ['Cooking, driving, or just across the room: say the wake word and what you want.', 'وأنت تطبخ أو تقود أو في الطرف الآخر من الغرفة: قل كلمة التنبيه ثم ما تريد.'],
+  wake_h: ['Pick your wake word', 'اختر كلمة التنبيه'],
+  wake_sub: ['Choose one or more. Each works in Arabic and English. Or turn the wake word off and start listening from the Quick Settings tile, the notification, or by pressing volume down twice.',
+             'اختر واحدة أو أكثر، وكل واحدة تعمل بالعربية والإنجليزية. أو أوقف كلمة التنبيه وابدأ الاستماع من مربع الإعدادات السريعة أو من الإشعار أو بالضغط على خفض الصوت مرتين.'],
+  cmd_h: ['What can I say?', 'ماذا أقول؟'],
+  cmd_sub: ['A few examples. Say them your own way: a small model trained for this app understands many ways of saying each one, in both languages.',
+            'هذه أمثلة فقط. قلها بطريقتك: نموذج صغير دُرّب لهذا التطبيق يفهم طرقاً كثيرة لقول كل أمر، باللغتين.'],
+  phone_h: ['See it on the phone', 'شاهده على الجوال'],
+  phone_sub: ['Click a picture to enlarge it.', 'اضغط على أي صورة لتكبيرها.'],
+  how_h: ['Ready in a few minutes', 'جاهز في دقائق'],
+  how_1: ['Install the app and download the speech model once (about 675 MB, Wi-Fi is best).', 'ثبّت التطبيق ونزّل نموذج الكلام مرة واحدة (حوالي 675 ميجابايت، ويُفضّل Wi-Fi).'],
+  how_2: ['Follow the setup guide. Each permission has a tick, and the app explains why it needs it and opens the right screen for you.', 'اتبع دليل الإعداد. لكل إذن علامة صح، ويشرح التطبيق سبب حاجته إليه ويفتح لك الشاشة الصحيحة.'],
+  how_3: ['Pick your wake word, and choose whether to listen all the time or only while charging.', 'اختر كلمة التنبيه، وحدد إن كان يستمع طوال الوقت أو أثناء الشحن فقط.'],
+  how_4: ['Say the wake word, wait for the small pill at the top, then say what you want.', 'قل كلمة التنبيه، وانتظر الشريط الصغير أعلى الشاشة، ثم قل ما تريد.'],
+  dl_h: ['Download', 'التحميل'], dl_sub: ['Free, with nothing locked. For 64-bit Android phones with Android 8 or later and 4 GB of memory or more.', 'مجاني بالكامل. لجوالات أندرويد 64 بت بإصدار 8 فأحدث وذاكرة 4 جيجابايت أو أكثر.'],
+  dl_apk: ['Android (APK)', 'أندرويد (APK)'], dl_apk_d: ['Open the file on your phone to install it.', 'افتح الملف على جوالك لتثبيته.'],
+  dl_play: ['Google Play', 'Google Play'], dl_play_d: ['Coming soon to the Play Store.', 'قريباً على متجر Google Play.'],
+  dl_stt: ['Quantum STT', 'Quantum STT'], dl_stt_d: ['Our free offline voice keyboard, on the same speech engine.', 'لوحة المفاتيح الصوتية المجانية دون إنترنت، على محرك الكلام نفسه.'],
+  faq_h: ['Questions and answers', 'أسئلة وأجوبة'],
+  qb_tag: ['From the same team', 'من نفس الفريق'],
+  qb_h: ['Running a business? Try Quantum Billing', 'تدير نشاطاً تجارياً؟ جرّب كوانتم بيلنج'],
+  qb_sub: ['Quantum Voice is a free gift from Quantum Billing. For invoices, full accounting, real estate, branches and users, Quantum Billing is the complete business system from the team behind this app.',
+           'Quantum Voice هدية مجانية من كوانتم بيلنج. وللفواتير والمحاسبة الكاملة والعقارات والفروع والمستخدمين، فإن كوانتم بيلنج هو نظام الأعمال المتكامل من الفريق نفسه.'],
+  qb_btn: ['Visit quantum-billing.com', 'زر quantum-billing.com'],
+  qb_1: ['Invoices and VAT<small>ZATCA e-invoicing in Saudi Arabia</small>', 'الفواتير والضريبة<small>الفوترة الإلكترونية لزاتكا في السعودية</small>'],
+  qb_2: ['Full accounting<small>Accounts, journals and financial statements</small>', 'محاسبة كاملة<small>حسابات وقيود وقوائم مالية</small>'],
+  qb_3: ['Real estate<small>Rentals, installments and projects</small>', 'العقارات<small>الإيجارات والأقساط والمشاريع</small>'],
+  qb_4: ['Users and rights<small>Each employee with their own login</small>', 'المستخدمون والصلاحيات<small>لكل موظف دخوله الخاص</small>'],
+  foot1: ['Quantum Voice, by Quantum Billing, LLC.', 'Quantum Voice، من Quantum Billing, LLC.'],
+  foot2: ['Speech model: Cohere Transcribe 2.0 Nano by Cohere Labs, Apache 2.0.', 'نموذج الكلام: Cohere Transcribe 2.0 Nano من Cohere Labs، رخصة Apache 2.0.'],
+  foot_privacy: ['Privacy policy', 'سياسة الخصوصية'], lb_full: ['Open full size', 'فتح بالحجم الكامل'],
+};
+const FEATURES = [
+  ['#0F766E', 'Always ready, in the background', 'A small silent notification keeps Quantum Voice listening for your wake word, even with the screen off. Prefer to save battery? Listen only while charging, or start it with a tap.',
+              'جاهز دائماً في الخلفية', 'إشعار صغير صامت يبقي Quantum Voice مستمعاً لكلمة التنبيه، حتى والشاشة مطفأة. تريد توفير البطارية؟ اجعله يستمع أثناء الشحن فقط، أو شغّله بلمسة.'],
+  ['#F2B33D', 'Opens any app by name', 'Every app on your phone is indexed, and the name you say is matched by spelling and by sound, across Arabic and English: «يوتيوب» finds YouTube.',
+              'يفتح أي تطبيق باسمه', 'كل تطبيقات جوالك مفهرسة، ويُطابَق الاسم الذي تقوله بالكتابة وبالنطق، بين العربية والإنجليزية: «يوتيوب» يجد YouTube.'],
+  ['#1E1B4B', 'Calls and messages', 'Call a contact or a number, answer or reject a ringing call without the wake word, and text or WhatsApp someone. The message opens ready, and saying "send" sends it.',
+              'المكالمات والرسائل', 'اتصل بجهة اتصال أو رقم، ورُدّ على المكالمة أو ارفضها دون كلمة التنبيه، وأرسل رسالة أو واتساب. تفتح الرسالة جاهزة، وتقول "أرسل" فتُرسل.'],
+  ['#14B8A6', 'Control the screen', 'Back, home, recent apps, notifications, scroll and swipe, next video, screenshot, lock, press a button by its name, type and paste.',
+              'تحكّم في الشاشة', 'رجوع، الرئيسية، التطبيقات الأخيرة، الإشعارات، التمرير والسحب، الفيديو التالي، لقطة شاشة، قفل، الضغط على زر باسمه، الكتابة واللصق.'],
+  ['#134E4A', 'Follow-ups without the wake word', 'For a few seconds after a command, just say "next", "scroll down" or "louder". Quick and natural.',
+              'أوامر متتالية دون كلمة التنبيه', 'لثوانٍ بعد أي أمر، قل فقط "التالي" أو "انزل" أو "علّي الصوت". سريع وطبيعي.'],
+  ['#15803D', 'Private by design', 'Speech becomes text on your phone and a tiny model turns it into an action in microseconds. No audio or text is sent anywhere, and there is no account.',
+              'الخصوصية أولاً', 'يتحول الكلام إلى نص على جوالك، ونموذج صغير جداً يحوّله إلى أمر في أجزاء من الألف من الثانية. لا يُرسل أي صوت أو نص إلى أي مكان، ولا يوجد حساب.'],
+];
+const WAKES = [['Hey Quantum', 'يا كوانتم'], ['Hey Phone', 'يا جوال'], ['Hey Assistant', 'يا مساعد'], ['Hey Falcon', 'يا صقر'], ['Hey Captain', 'يا كابتن'], ['Computer', 'يا كمبيوتر']];
+const CMDS = [
+  ['Apps', 'التطبيقات', [['Open YouTube', 'افتح يوتيوب'], ['Close WhatsApp', 'سكّر الواتساب'], ['Search YouTube for recipes', 'ابحث في يوتيوب عن وصفات']]],
+  ['Calls and messages', 'المكالمات والرسائل', [['Call Ahmed', 'اتصل على أحمد'], ['Answer · Reject', 'رد · ارفض'], ['Text Ahmed I\'m on my way', 'أرسل رسالة لأحمد أنا في الطريق']]],
+  ['On the screen', 'على الشاشة', [['Scroll down', 'انزل تحت'], ['Go back · Go home', 'ارجع · الشاشة الرئيسية'], ['Take a screenshot', 'خذ لقطة شاشة']]],
+  ['Music and video', 'الموسيقى والفيديو', [['Next · Previous', 'التالي · السابق'], ['Volume to 30 percent', 'الصوت على ثلاثين بالمية'], ['Pause · Mute', 'وقّف · اكتم الصوت']]],
+  ['Phone settings', 'إعدادات الجوال', [['Turn on do not disturb', 'شغّل عدم الإزعاج'], ['Brightness to 70', 'السطوع سبعين'], ['Turn on the flashlight', 'شغّل الكشاف']]],
+  ['Time and info', 'الوقت والمعلومات', [['Set an alarm for 7:30 am', 'اضبط منبه الساعة سبعة ونص الصبح'], ['Timer 10 minutes', 'مؤقت عشر دقايق'], ['What time is it? · Battery', 'كم الساعة؟ · كم البطارية']]],
+];
+const FAQ = [
+  ['Is it really free?', 'Yes. Every feature is free, with no ads and no account. Quantum Voice is a gift from Quantum Billing.',
+   'هل هو مجاني فعلاً؟', 'نعم. كل المزايا مجانية، بلا إعلانات ولا حساب. Quantum Voice هدية من كوانتم بيلنج.'],
+  ['Does it need the internet?', 'Only once, to download the speech model (about 675 MB). After that it works in airplane mode.',
+   'هل يحتاج إلى إنترنت؟', 'مرة واحدة فقط لتنزيل نموذج الكلام (حوالي 675 ميجابايت). بعد ذلك يعمل حتى في وضع الطيران.'],
+  ['Is it always recording me?', 'While it waits for the wake word, it turns what it hears into text on the phone to look for the wake word, and then throws the audio away. Nothing is saved or sent. You can make it listen only while charging, or only when you tap.',
+   'هل يسجّلني طوال الوقت؟', 'أثناء انتظار كلمة التنبيه يحوّل ما يسمعه إلى نص على الجوال للبحث عنها، ثم يحذف الصوت. لا يُحفظ شيء ولا يُرسل. ويمكنك جعله يستمع أثناء الشحن فقط، أو عند اللمس فقط.'],
+  ['Why does it ask for accessibility access?', 'Going back, going home, scrolling, pressing buttons and typing all need Android\'s accessibility service. Quantum Voice reads the screen only to carry out a command you gave.',
+   'لماذا يطلب إذن تسهيل الاستخدام؟', 'الرجوع والذهاب للرئيسية والتمرير والضغط على الأزرار والكتابة كلها تحتاج خدمة تسهيل الاستخدام في أندرويد. لا يقرأ Quantum Voice الشاشة إلا لتنفيذ أمر طلبته.'],
+  ['Why does a message not send by itself?', 'Android does not let apps send text messages silently. The message opens ready in your messages app or WhatsApp, and when you say "send", Quantum Voice presses Send for you.',
+   'لماذا لا تُرسل الرسالة تلقائياً؟', 'لا يسمح أندرويد للتطبيقات بإرسال الرسائل النصية بصمت. تفتح الرسالة جاهزة في تطبيق الرسائل أو واتساب، وعندما تقول "أرسل" يضغط Quantum Voice زر الإرسال عنك.'],
+  ['Does it work during a call?', 'During a call Android gives the microphone to the call, so commands are heard again once it ends. You can answer or reject a ringing call by voice.',
+   'هل يعمل أثناء المكالمة؟', 'أثناء المكالمة يعطي أندرويد الميكروفون للمكالمة، فتعود الأوامر بعد انتهائها. ويمكنك الرد على المكالمة أو رفضها بصوتك وهي ترن.'],
+  ['Which phones does it work on?', '64-bit Android phones with Android 8 or later. 4 GB of memory or more is best, because the speech model runs on the phone.',
+   'على أي جوالات يعمل؟', 'جوالات أندرويد 64 بت بإصدار 8 فأحدث. والأفضل ذاكرة 4 جيجابايت أو أكثر، لأن نموذج الكلام يعمل على الجوال.'],
+];
+const SHOTS = [
+  ['home', 'Home: talk, wake word and recent commands', 'الرئيسية: التحدث وكلمة التنبيه وآخر الأوامر'],
+  ['pill', 'The listening pill over any app', 'شريط الاستماع فوق أي تطبيق'],
+  ['permissions', 'Setup guide with a tick for each step', 'دليل الإعداد مع علامة لكل خطوة'],
+  ['settings', 'Wake word and listening settings', 'إعدادات كلمة التنبيه والاستماع'],
+  ['commands', 'Everything you can say', 'كل ما يمكنك قوله'],
+  ['open-settings', 'Opened by voice', 'فُتح بالصوت'],
+];
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const shot = (dir, f, c) => el('figure', {},
+  el('a', { href: dir + f + '.png', className: 'zoom', title: c }, el('img', { src: 'screenshots/small/' + f + '.jpg', alt: c, loading: 'lazy' })),
+  el('figcaption', { dir: 'auto' }, c));
+function demo(ar) {
+  const d = el('div', { className: 'demo' });
+  const rows = ar
+    ? [['«يا كوانتم، افتح يوتيوب»', 'فُتح YouTube'], ['«انزل تحت»', 'تم التمرير'], ['«اتصل على أحمد»', 'جارٍ الاتصال بأحمد علي']]
+    : [['“Hey Quantum, open YouTube”', 'Opened YouTube'], ['“Scroll down”', 'Scrolled'], ['“Call Ahmed”', 'Calling Ahmed Ali']];
+  d.append(...rows.flatMap(r => [el('div', { className: 'say', textContent: r[0] }), el('div', { className: 'did', textContent: r[1] })]),
+    el('div', { className: 'pillx' }, el('i'), el('span', { textContent: ar ? 'أستمع…' : 'Listening…' })));
+  d.dir = ar ? 'rtl' : 'ltr';
+  return d;
+}
+
+let lang = 'en';
+function setTab(l) {
+  document.querySelectorAll('.tabs[data-for=mobile] button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  document.getElementById('mobile').replaceChildren(...SHOTS.filter(s => AVAIL.includes(l + '-' + s[0]))
+    .map(s => shot('screenshots/', l + '-' + s[0], s[l === 'ar' ? 2 : 1])));
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.l); });
+
+function setLang(l, remember) {
+  lang = l; const ar = l === 'ar', i = ar ? 1 : 0;
+  document.documentElement.lang = l; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v) e.innerHTML = v[i]; });
+  document.querySelectorAll('[data-href=qb]').forEach(a => { a.href = ar ? 'https://www.quantum-billing.com/ar/' : 'https://www.quantum-billing.com/en'; });
+  const btn = document.getElementById('lang');
+  btn.textContent = ar ? 'English' : 'العربية'; btn.lang = ar ? 'en' : 'ar';
+  document.title = ar ? 'Quantum Voice: أوامر صوتية لأندرويد بالعربية والإنجليزية دون إنترنت' : 'Quantum Voice: offline voice commands for Android, in Arabic and English';
+  document.getElementById('features-list').replaceChildren(...FEATURES.map(f =>
+    el('div', { className: 'feature' }, el('i', { style: 'background:' + f[0] }), el('h3', { textContent: f[ar ? 3 : 1] }), el('p', { textContent: f[ar ? 4 : 2] }))));
+  document.getElementById('wakes').replaceChildren(...WAKES.map(w =>
+    el('span', { dir: 'auto' }, ar ? w[1] : w[0], el('small', { textContent: ar ? w[0] : w[1] }))));
+  document.getElementById('cmds').replaceChildren(...CMDS.map(c =>
+    el('div', { className: 'cmd' }, el('h3', { textContent: c[ar ? 1 : 0] }),
+      el('ul', {}, ...c[2].map(x => el('li', { dir: 'auto' }, ar ? x[1] : x[0], el('span', { textContent: ar ? x[0] : x[1], dir: ar ? 'ltr' : 'rtl' })))))));
+  document.getElementById('faq-list').replaceChildren(...FAQ.map(q =>
+    el('details', {}, el('summary', { textContent: q[ar ? 2 : 0] }), el('p', { textContent: q[ar ? 3 : 1] }))));
+  document.getElementById('hero-shot').replaceChildren(AVAIL.includes(l + '-home') ? shot('screenshots/', l + '-home', ar ? 'الرئيسية' : 'Home') : demo(ar));
+  document.getElementById('screens').hidden = !AVAIL.some(a => a.startsWith(l + '-'));
+  setTab(l);
+  if (remember) { try { localStorage.setItem('qvoice_lang', l); } catch (e) {} history.replaceState(null, '', '?lang=' + l + location.hash); }
+}
+document.getElementById('lang').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar', true));
+
+// Image viewer: any a.zoom opens here; arrows move within the same gallery.
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+let items = [], at = 0, lastFocus = null;
+function render() {
+  const a = items[at]; lbImg.classList.remove('ready');
+  lbImg.src = a.href; lbImg.alt = a.title;
+  document.getElementById('lb-cap').textContent = a.title;
+  document.getElementById('lb-count').textContent = items.length > 1 ? `${at + 1} / ${items.length}` : '';
+  document.getElementById('lb-full').href = a.href;
+  const many = items.length > 1;
+  document.getElementById('lb-prev').hidden = document.getElementById('lb-next').hidden = !many;
+  // Load the neighbours early so the arrows feel instant.
+  if (many) [1, -1].forEach(d => { new Image().src = items[(at + d + items.length) % items.length].href; });
+}
+lbImg.addEventListener('load', () => lbImg.classList.add('ready'));
+function openLb(a) {
+  const group = a.closest('.gallery, .phones') || a.parentElement;
+  items = [...group.querySelectorAll('a.zoom')]; at = items.indexOf(a);
+  lastFocus = document.activeElement; lb.classList.add('open'); document.body.classList.add('locked');
+  render(); document.getElementById('lb-x').focus();
+}
+function closeLb() { lb.classList.remove('open'); document.body.classList.remove('locked'); lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+const step = d => { at = (at + d + items.length) % items.length; render(); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.zoom');
+  if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openLb(a); }
+});
+document.getElementById('lb-x').onclick = closeLb;
+// Left/right follow the screen in both languages: "next" is always the right arrow.
+document.getElementById('lb-prev').onclick = () => step(-1);
+document.getElementById('lb-next').onclick = () => step(1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+});
+let sx = null;
+lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+});
+
+
+
+const AVAIL = ["en-home","en-pill","en-permissions","en-settings","en-commands","en-open-settings","ar-home","ar-pill","ar-permissions","ar-settings","ar-commands"];
+{
+  const q = new URLSearchParams(location.search).get('lang');
+  let saved = null; try { saved = localStorage.getItem('qvoice_lang'); } catch (e) {}
+  const nav = (navigator.language || '').startsWith('ar') ? 'ar' : 'en';
+  setLang(q === 'ar' || q === 'en' ? q : (saved || nav), false);
+}
+</script>
+</body>
+</html>
