@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Wing: fly with your body, fire with your arms</title>
+<meta name="description" content="Quantum Wing is a space shooter you play with your body in front of a phone or PC camera. One player or two side by side. English and Arabic. Free, no ads, works offline.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --bg:#070B1A; --card:#0F1730; --line:rgba(255,255,255,.10); --text:#EEF5FF; --muted:#B8C6DD; --gold:#F5A524; --blue:#4FC3F7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  a { color:var(--blue); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  header { background:radial-gradient(ellipse at 70% 0%, #1B2A5C 0%, var(--bg) 65%); padding:56px 0 40px; }
+  .hero { display:flex; gap:32px; align-items:center; flex-wrap:wrap; }
+  .hero img.icon { width:132px; height:132px; border-radius:30px; box-shadow:0 18px 50px rgba(0,0,0,.5); }
+  h1 { font-size:46px; margin:0; letter-spacing:.5px; }
+  .tag { font-size:21px; color:var(--muted); margin:6px 0 18px; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:12px; background:var(--gold); color:#1A1200; font-weight:700; text-decoration:none; }
+  .btn.alt { background:transparent; color:var(--text); border:1px solid var(--line); }
+  .shot { width:100%; border-radius:16px; border:1px solid var(--line); display:block; }
+  section { padding:40px 0; border-top:1px solid var(--line); }
+  h2 { font-size:28px; margin:0 0 16px; color:var(--gold); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  .card h3 { margin:0 0 6px; }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td:first-child { font-weight:700; white-space:nowrap; color:var(--blue); }
+  .ar { direction:rtl; text-align:right; }
+  footer { padding:30px 0 50px; color:var(--muted); border-top:1px solid var(--line); font-size:15px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <img class="icon" src="icon.png" alt="Quantum Wing icon">
+      <div>
+        <h1>Quantum Wing</h1>
+        <p class="tag">Fly with your body. Fire with your arms.</p>
+        <div class="btns">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.quantumbilling.wing">Get it on Google Play</a>
+          <a class="btn alt" href="https://github.com/Quantum-Billing-Company/star-war/actions">Windows and Ubuntu builds</a>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:32px"><img class="shot" src="screenshots/play-two-players.jpg" alt="Two players flying side by side"></p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>A space shooter you play standing up</h2>
+    <p>Put your phone on a table or stand, step back about two metres and play with your whole body. Lean to fly, punch to fire lasers, push both fists for missiles, cross your arms for the shield. One player, or two players side by side on the same camera, each flying their own ship. Every fifth wave brings a carrier. English and Arabic, free, no ads, and it works offline.</p>
+    <div class="grid" style="margin-top:20px">
+      <img class="shot" src="screenshots/title.jpg" alt="Title screen">
+      <img class="shot" src="screenshots/choose-ship.jpg" alt="Choose your ship">
+      <img class="shot" src="screenshots/play-solo.jpg" alt="One player">
+      <img class="shot" src="screenshots/how-to-play.jpg" alt="How to play">
+      <img class="shot" src="screenshots/play-arabic.jpg" alt="Arabic interface">
+      <img class="shot" src="screenshots/results.jpg" alt="Results">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Moves</h2>
+    <table>
+      <tr><td>Fly</td><td>Lean or step left and right, crouch to dive, stand tall to climb</td></tr>
+      <tr><td>Bank</td><td>Arms out like wings, tilt them</td></tr>
+      <tr><td>Boost</td><td>Run in place</td></tr>
+      <tr><td>Barrel roll</td><td>Hop quickly to one side</td></tr>
+      <tr><td>Lasers</td><td>Punch forward, keep a fist forward to keep firing</td></tr>
+      <tr><td>Ion sweep</td><td>Swipe one arm across your body</td></tr>
+      <tr><td>Missiles</td><td>Push both fists forward together</td></tr>
+      <tr><td>Shield</td><td>Cross your forearms in front of your chest</td></tr>
+      <tr><td>Nova</td><td>Both hands up high, then pull them down hard</td></tr>
+      <tr><td>Pause</td><td>Hold both hands up for a moment</td></tr>
+    </table>
+    <p>On a PC you can also use the keyboard: arrows or WASD to fly, Space lasers, X missiles, Z ion sweep, C shield, V nova, B boost, Q and E barrel roll.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Three ships</h2>
+    <div class="grid">
+      <div class="card"><h3>Saqr</h3><p>Interceptor. Balanced, forward-swept wings, twin wingtip lasers.</p></div>
+      <div class="card"><h3>Noor</h3><p>Scout. Ring wing, the fastest, light shield, the longest Nova.</p></div>
+      <div class="card"><h3>Raad</h3><p>Gunship. Slow and tough, heavy shield, six missiles per salvo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ar" lang="ar">
+  <div class="wrap">
+    <h2>كوانتم وينج</h2>
+    <p>لعبة فضاء تلعبها بجسمك أمام كاميرا الجوال أو الكمبيوتر. مِل لتطير، واضرب بقبضتك لتطلق الليزر، وادفع قبضتيك معًا للصواريخ، وضع ذراعيك متقاطعتين للدرع. لاعب واحد أو لاعبان جنبًا إلى جنب أمام الكاميرا نفسها، لكل منهما سفينته. بالعربية والإنجليزية، مجانية، بلا إعلانات، وتعمل بدون إنترنت.</p>
+    <p>السفن: <b>صقر</b> (اعتراضية)، <b>نور</b> (استطلاع سريعة)، <b>رعد</b> (مدفعية ثقيلة). كل موجة خامسة تأتي بحاملة.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Quantum Wing by <a href="https://www.quantum-billing.com">Quantum Billing</a>. <a href="privacy.html">Privacy policy</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></p>
+    <p>The camera picture is processed on your device and discarded. Nothing is recorded or sent.</p>
+  </div>
+</footer>
+</body>
+</html>
