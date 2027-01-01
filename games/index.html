@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Billing Games: download the latest versions</title>
+<meta name="description" content="Download the latest versions of the Quantum Billing games for Android, Windows, Linux and macOS: Quantum Slice, Quantum Dash, Quantum Wing, Quantum Airforce, Happy Birds and Zama Sniper. Free, no ads.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --bg:#070B1A; --card:#0F1730; --card2:#131D3B; --line:rgba(255,255,255,.10); --text:#EEF5FF; --muted:#B8C6DD; --gold:#F5A524; --blue:#4FC3F7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  a { color:var(--blue); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  header { background:radial-gradient(ellipse at 70% 0%, #1B2A5C 0%, var(--bg) 65%); padding:22px 0 44px; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .brand { color:var(--muted); text-decoration:none; font-weight:600; }
+  .lang { background:transparent; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:6px 14px; font:inherit; cursor:pointer; }
+  h1 { font-size:44px; margin:34px 0 8px; line-height:1.15; }
+  .lead { font-size:20px; color:var(--muted); margin:0 0 14px; max-width:760px; }
+  .you { display:inline-block; font-size:15px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:4px 14px; }
+  .you b { color:var(--gold); }
+  main { padding:10px 0 20px; }
+  .games { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:20px; }
+  .game { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; display:flex; flex-direction:column; gap:14px; }
+  .head { display:flex; gap:16px; align-items:center; }
+  .head img { width:76px; height:76px; border-radius:18px; flex:none; box-shadow:0 10px 28px rgba(0,0,0,.45); }
+  .head h2 { margin:0; font-size:23px; line-height:1.2; }
+  .head h2 a { color:var(--text); text-decoration:none; }
+  .head h2 a:hover { text-decoration:underline; }
+  .ver { font-size:14px; color:var(--gold); font-weight:700; }
+  .ver span { color:var(--muted); font-weight:400; }
+  .desc { margin:0; color:var(--muted); }
+  .dl { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; }
+  .dl a { display:inline-flex; align-items:center; gap:6px; padding:9px 13px; border-radius:11px; background:var(--card2); border:1px solid var(--line); color:var(--text); text-decoration:none; font-weight:600; font-size:15px; }
+  .dl a:hover { border-color:var(--blue); }
+  .dl a { direction:ltr; unicode-bidi:isolate; }
+  html[dir=rtl] .dl a span[data-t] { direction:rtl; }
+  .dl a.play { background:var(--gold); border-color:var(--gold); color:#1A1200; }
+  .dl a.mine { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold) inset; }
+  .dl a small { font-weight:400; color:var(--muted); font-size:12px; }
+  .dl a.play small { color:#4A3500; }
+  .note { font-size:13px; color:var(--muted); margin:0; }
+  section { padding:36px 0; border-top:1px solid var(--line); margin-top:36px; }
+  section h2 { font-size:27px; margin:0 0 16px; color:var(--gold); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  .card h3 { margin:0 0 8px; }
+  .card p, .card li { color:var(--muted); }
+  .card ol, .card ul { margin:0; padding-inline-start:20px; }
+  code { background:#0A1024; border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:14px; color:var(--text); }
+  .promo { display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:linear-gradient(120deg,#13224A,#0F1730); border:1px solid var(--line); border-radius:18px; padding:22px 24px; }
+  .promo h3 { margin:0 0 4px; font-size:22px; }
+  .promo p { margin:0; color:var(--muted); }
+  .btn { display:inline-block; padding:11px 20px; border-radius:12px; background:var(--gold); color:#1A1200; font-weight:700; text-decoration:none; }
+  footer { padding:30px 0 50px; color:var(--muted); border-top:1px solid var(--line); font-size:15px; margin-top:36px; }
+  html[dir=rtl] body { font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif; }
+  @media (max-width:560px) { h1 { font-size:33px; } .lead { font-size:18px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://www.quantum-billing.com/en">Quantum Billing</a>
+      <button class="lang" id="lang" type="button">العربية</button>
+    </div>
+    <h1 data-t="title">Our games: download the latest version</h1>
+    <p class="lead" data-t="lead">Every game is free, with no ads. Pick your device below. The links always point to the newest version.</p>
+    <p class="you" id="you" hidden></p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="games">
+
+      <article class="game" data-prefix="ninja" data-repo="Quantum-Billing-Company/public">
+        <div class="head">
+          <img src="img/slice.png" alt="Quantum Slice icon">
+          <div>
+            <h2><a href="../ninja/">Quantum Slice</a></h2>
+            <div class="ver" data-version>1.0.4</div>
+          </div>
+        </div>
+        <p class="desc" data-t="slice">Stand in front of the camera and slice flying fruit with your whole body. One or two players.</p>
+        <div class="dl">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.quantumbilling.ninja">Google Play</a>
+          <a data-os="android" data-match="\.apk$" href="https://github.com/Quantum-Billing-Company/public/releases/download/ninja-v1.0.4/QuantumSlice-1.0.4-android.apk">Android APK</a>
+          <a data-os="windows" data-match="windows.*\.(zip|exe)$" href="https://github.com/Quantum-Billing-Company/public/releases/download/ninja-v1.0.4/QuantumSlice-1.0.4-windows-x64.zip">Windows</a>
+          <a data-os="linux" data-match="linux.*\.(tar\.gz|AppImage)$" href="https://github.com/Quantum-Billing-Company/public/releases/download/ninja-v1.0.4/QuantumSlice-1.0.4-linux-x64.tar.gz">Linux</a>
+          <a data-os="linux" data-match="\.deb$" href="https://github.com/Quantum-Billing-Company/public/releases/download/ninja-v1.0.4/QuantumSlice-1.0.4-ubuntu-amd64.deb">Ubuntu .deb</a>
+        </div>
+      </article>
+
+      <article class="game" data-prefix="dash" data-repo="Quantum-Billing-Company/public">
+        <div class="head">
+          <img src="img/dash.png" alt="Quantum Dash icon">
+          <div>
+            <h2><a href="../dash/">Quantum Dash</a></h2>
+            <div class="ver" data-version>1.0.1</div>
+          </div>
+        </div>
+        <p class="desc" data-t="dash">Run, jump and slide with your whole body. The camera is your controller.</p>
+        <div class="dl">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.quantumbilling.dash">Google Play</a>
+          <a data-os="android" data-match="\.apk$" href="https://github.com/Quantum-Billing-Company/public/releases/download/dash-v1.0.1/QuantumDash-1.0.1-android.apk">Android APK</a>
+          <a data-os="windows" data-match="windows.*\.(zip|exe)$" href="https://github.com/Quantum-Billing-Company/public/releases/download/dash-v1.0.1/QuantumDash-1.0.1-windows-x64.zip">Windows</a>
+          <a data-os="linux" data-match="linux.*\.(tar\.gz|AppImage)$" href="https://github.com/Quantum-Billing-Company/public/releases/download/dash-v1.0.1/QuantumDash-1.0.1-linux-x64.tar.gz">Linux</a>
+          <a data-os="linux" data-match="\.deb$" href="https://github.com/Quantum-Billing-Company/public/releases/download/dash-v1.0.1/QuantumDash-1.0.1-ubuntu-amd64.deb">Ubuntu .deb</a>
+        </div>
+      </article>
+
+      <article class="game" data-prefix="wing" data-repo="Quantum-Billing-Company/public">
+        <div class="head">
+          <img src="img/wing.png" alt="Quantum Wing icon">
+          <div>
+            <h2><a href="../wing/">Quantum Wing</a></h2>
+            <div class="ver" data-version>1.0.1</div>
+          </div>
+        </div>
+        <p class="desc" data-t="wing">A space shooter you play with your body on camera: lean to fly, punch to fire. One or two players.</p>
+        <div class="dl">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.quantumbilling.wing">Google Play</a>
+          <a data-os="android" data-match="\.apk$" href="https://github.com/Quantum-Billing-Company/public/releases/download/wing-v1.0.1/QuantumWing-1.0.1-android.apk">Android APK</a>
+          <a data-os="windows" data-match="windows.*\.(zip|exe)$" href="https://github.com/Quantum-Billing-Company/public/releases/download/wing-v1.0.1/QuantumWing-1.0.1-windows-x64.zip">Windows</a>
+          <a data-os="linux" data-match="linux.*\.(tar\.gz|AppImage)$" href="https://github.com/Quantum-Billing-Company/public/releases/download/wing-v1.0.1/QuantumWing-1.0.1-linux-x64.tar.gz">Linux</a>
+          <a data-os="linux" data-match="\.deb$" href="https://github.com/Quantum-Billing-Company/public/releases/download/wing-v1.0.1/QuantumWing-1.0.1-ubuntu-amd64.deb">Ubuntu .deb</a>
+        </div>
+      </article>
+
+      <article class="game" data-prefix="airforce" data-repo="Quantum-Billing-Company/public">
+        <div class="head">
+          <img src="img/airforce.png" alt="Quantum Airforce icon">
+          <div>
+            <h2><a href="../airforce/">Quantum Airforce</a></h2>
+            <div class="ver" data-version>1.0.1</div>
+          </div>
+        </div>
+        <p class="desc" data-t="airforce">Tilt your phone to fly a fighter jet. Dogfights, missiles and 12 missions.</p>
+        <div class="dl">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.quantumbilling.airforce">Google Play</a>
+          <a data-os="android" data-match="\.apk$" href="https://github.com/Quantum-Billing-Company/public/releases/download/airforce-v1.0.1/QuantumAirforce-1.0.1-android.apk">Android APK</a>
+        </div>
+        <p class="note" data-t="phoneonly">Phones and tablets only: you fly by tilting the device.</p>
+      </article>
+
+      <article class="game" data-prefix="happy-birds" data-repo="Quantum-Billing-Company/public">
+        <div class="head">
+          <img src="img/happy-birds.png" alt="Happy Birds icon">
+          <div>
+            <h2><a href="https://quantum-billing-company.github.io/angery-nerds/">Happy Birds</a></h2>
+            <div class="ver" data-version>1.0.0</div>
+          </div>
+        </div>
+        <p class="desc" data-t="birds">Fling cute birds, topple towers and cheer up the grumps. 100 levels, works offline.</p>
+        <div class="dl">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.quantumbilling.angrynerds">Google Play</a>
+          <a data-os="android" data-match="\.apk$" href="https://github.com/Quantum-Billing-Company/public/releases/download/happy-birds-v1.0.0/HappyBirds-1.0.0-android.apk">Android APK</a>
+          <a data-os="windows" data-match="windows-setup\.exe$" href="https://github.com/Quantum-Billing-Company/public/releases/download/happy-birds-v1.0.0/HappyBirds-1.0.0-windows-setup.exe"><span data-t="winsetup">Windows installer</span></a>
+          <a data-match="windows-portable\.exe$" href="https://github.com/Quantum-Billing-Company/public/releases/download/happy-birds-v1.0.0/HappyBirds-1.0.0-windows-portable.exe"><span data-t="winportable">Windows portable</span></a>
+          <a data-os="linux" data-match="\.AppImage$" href="https://github.com/Quantum-Billing-Company/public/releases/download/happy-birds-v1.0.0/HappyBirds-1.0.0-linux-x86_64.AppImage">Linux AppImage</a>
+          <a href="happy-birds-web/"><span data-t="browser">Play in the browser</span></a>
+        </div>
+      </article>
+
+      <article class="game" data-latest="codejq/zama-sniper-native">
+        <div class="head">
+          <img src="img/zama-sniper.png" alt="Zama Sniper icon">
+          <div>
+            <h2><a href="https://codejq.github.io/zama-sniper-native/">Zama Sniper</a></h2>
+            <div class="ver" data-version>1.0.2</div>
+          </div>
+        </div>
+        <p class="desc" data-t="zama">Open-world sniper: 7 missions in 7 worlds. Robots, tanks and a mech. Works offline.</p>
+        <div class="dl">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.quantumbilling.zamasniper">Google Play</a>
+          <a data-os="android" data-match="android\.apk$" href="https://github.com/codejq/zama-sniper-native/releases/download/v1.0.2/ZamaSniper-1.0.2-android.apk">Android APK</a>
+          <a data-os="windows" data-match="windows.*\.zip$" href="https://github.com/codejq/zama-sniper-native/releases/download/v1.0.2/ZamaSniper-1.0.2-windows-x86_64.zip">Windows</a>
+          <a data-os="linux" data-match="linux.*\.tar\.gz$" href="https://github.com/codejq/zama-sniper-native/releases/download/v1.0.2/ZamaSniper-1.0.2-linux-x86_64.tar.gz">Linux</a>
+          <a data-os="mac" data-match="macos.*\.zip$" href="https://github.com/codejq/zama-sniper-native/releases/download/v1.0.2/ZamaSniper-1.0.2-macos-universal.zip">macOS</a>
+        </div>
+        <p class="note" data-t="age18">Rated 18+.</p>
+      </article>
+
+    </div>
+
+    <section>
+      <h2 data-t="howtitle">How to install</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Android</h3>
+          <ol>
+            <li data-t="a1">Easiest: tap <b>Google Play</b>. You get updates automatically.</li>
+            <li data-t="a2">Or tap <b>Android APK</b>, open the file and allow your browser to install apps when Android asks.</li>
+            <li data-t="a3">Already installed from Google Play? Update it from Google Play: the APK cannot replace the Play copy (and the other way round) without uninstalling first.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Windows</h3>
+          <ol>
+            <li data-t="w1">Download the <b>.zip</b>, right-click it and choose <b>Extract All</b>.</li>
+            <li data-t="w2">Open the folder and run the game's <b>.exe</b>.</li>
+            <li data-t="w3">If Windows shows "Windows protected your PC", click <b>More info</b> then <b>Run anyway</b>.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Linux</h3>
+          <ul>
+            <li data-t="l1">Ubuntu or Debian: <code>sudo apt install ./QuantumWing-1.0.1-ubuntu-amd64.deb</code> (use the file you downloaded), then open the game from the menu.</li>
+            <li data-t="l2">Other systems: unpack the <b>.tar.gz</b> and run the game inside, or make the <b>.AppImage</b> executable and run it.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-t="camtitle">Camera games</h3>
+          <p data-t="cam">Quantum Slice, Quantum Dash and Quantum Wing need a camera: the phone's front camera or a webcam. Stand about two metres back so the camera sees your whole body. The picture is processed on your device and never recorded or sent.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="promo">
+        <div>
+          <h3 data-t="promotitle">Made by Quantum Billing</h3>
+          <p data-t="promo">We also build billing, point-of-sale and ZATCA e-invoicing software for businesses.</p>
+        </div>
+        <a class="btn" href="https://www.quantum-billing.com/en" data-t="promobtn">Visit quantum-billing.com</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span data-t="foot">Games by</span> <a href="https://www.quantum-billing.com/en">Quantum Billing, LLC</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a> · <a href="https://github.com/Quantum-Billing-Company/public/releases" data-t="allrel">All releases and checksums</a></p>
+  </div>
+</footer>
+
+<script>
+const AR = {
+  title: "ألعابنا: حمّل أحدث إصدار",
+  lead: "كل الألعاب مجانية وبلا إعلانات. اختر جهازك من الأسفل، والروابط تشير دائماً إلى أحدث إصدار.",
+  slice: "قف أمام الكاميرا واقطع الفاكهة الطائرة بجسمك كله. لاعب واحد أو لاعبان.",
+  dash: "اجرِ واقفز وانزلق بجسمك كله. الكاميرا هي أداة التحكم.",
+  wing: "لعبة فضاء تلعبها بجسمك أمام الكاميرا: مِل لتطير واضرب بقبضتك لتطلق النار. لاعب أو لاعبان.",
+  airforce: "أمِل هاتفك لقيادة طائرة مقاتلة: معارك جوية وصواريخ و12 مهمة.",
+  phoneonly: "للجوالات والأجهزة اللوحية فقط: تطير بإمالة الجهاز.",
+  birds: "أطلق الطيور اللطيفة، أسقط الأبراج وأسعد العابسين. 100 مرحلة بدون إنترنت.",
+  winsetup: "ويندوز (مثبّت)",
+  winportable: "ويندوز (محمول)",
+  browser: "العب في المتصفح",
+  zama: "قناص في عالم مفتوح: 7 مهمات في 7 عوالم. روبوتات ودبابات وروبوت عملاق. بدون إنترنت.",
+  age18: "مصنفة +18.",
+  howtitle: "طريقة التثبيت",
+  a1: "الأسهل: اضغط <b>Google Play</b> وستصلك التحديثات تلقائياً.",
+  a2: "أو اضغط <b>Android APK</b>، افتح الملف واسمح للمتصفح بتثبيت التطبيقات عندما يطلب أندرويد ذلك.",
+  a3: "مثبّتة من Google Play؟ حدّثها من Google Play: ملف APK لا يحل محل نسخة المتجر (والعكس) إلا بعد حذفها أولاً.",
+  w1: "حمّل ملف <b>.zip</b>، اضغط عليه بالزر الأيمن واختر <b>Extract All</b>.",
+  w2: "افتح المجلد وشغّل ملف <b>.exe</b> الخاص باللعبة.",
+  w3: "إذا ظهرت رسالة \"Windows protected your PC\" فاضغط <b>More info</b> ثم <b>Run anyway</b>.",
+  l1: "أوبونتو أو ديبيان: <code>sudo apt install ./QuantumWing-1.0.1-ubuntu-amd64.deb</code> (استخدم الملف الذي حمّلته)، ثم افتح اللعبة من القائمة.",
+  l2: "الأنظمة الأخرى: فك ضغط ملف <b>.tar.gz</b> وشغّل اللعبة بداخله، أو اجعل ملف <b>.AppImage</b> قابلاً للتشغيل ثم شغّله.",
+  camtitle: "ألعاب الكاميرا",
+  cam: "كوانتم سلايس وكوانتم داش وكوانتم وينج تحتاج كاميرا: الكاميرا الأمامية للجوال أو كاميرا ويب. قف على بعد مترين تقريباً لترى الكاميرا جسمك كله. تُعالَج الصورة على جهازك ولا تُسجَّل ولا تُرسَل.",
+  promotitle: "من صنع كوانتم بيلنج",
+  promo: "نصنع أيضاً برامج الفوترة ونقاط البيع والفوترة الإلكترونية (زاتكا) للشركات.",
+  promobtn: "زوروا quantum-billing.com",
+  foot: "ألعاب من",
+  allrel: "كل الإصدارات وبصمات الملفات",
+  you: "جهازك: ",
+  ver: "الإصدار "
+};
+const EN = {};
+document.querySelectorAll("[data-t]").forEach(el => { EN[el.dataset.t] = el.innerHTML; });
+EN.you = "Your device: "; EN.ver = "Version ";
+let lang = "en";
+
+const os = (() => {
+  const ua = navigator.userAgent;
+  if (/Android/i.test(ua)) return ["android", "Android"];
+  if (/iPhone|iPad|iPod/i.test(ua)) return ["ios", "iPhone / iPad"];
+  if (/Windows/i.test(ua)) return ["windows", "Windows"];
+  if (/Macintosh|Mac OS X/i.test(ua)) return ["mac", "macOS"];
+  if (/Linux|X11|CrOS/i.test(ua)) return ["linux", "Linux"];
+  return [null, ""];
+})();
+document.querySelectorAll('.dl a[data-os="' + os[0] + '"]').forEach(a => a.classList.add("mine"));
+
+function mb(n) { return n >= 1048576 ? Math.round(n / 1048576) + " MB" : Math.round(n / 1024) + " KB"; }
+
+function render() {
+  const t = lang === "ar" ? AR : EN;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(el => { if (t[el.dataset.t]) el.innerHTML = t[el.dataset.t]; });
+  document.getElementById("lang").textContent = lang === "ar" ? "English" : "العربية";
+  const you = document.getElementById("you");
+  if (os[1]) { you.hidden = false; you.innerHTML = t.you + "<b>" + os[1] + "</b>"; }
+  document.querySelectorAll("[data-version]").forEach(el => {
+    const v = el.dataset.v || el.textContent.replace(/[^0-9.]/g, "");
+    el.dataset.v = v;
+    el.innerHTML = t.ver + v + (el.dataset.date ? " <span>· " + el.dataset.date + "</span>" : "");
+  });
+}
+document.getElementById("lang").onclick = () => {
+  lang = lang === "ar" ? "en" : "ar";
+  try { localStorage.setItem("qb-games-lang", lang); } catch (e) {}
+  render();
+};
+try { lang = localStorage.getItem("qb-games-lang") || (/^ar/i.test(navigator.language) ? "ar" : "en"); } catch (e) {}
+render();
+
+// Point every button at the newest release: the fixed links above are the fallback.
+function apply(card, rel) {
+  if (!rel) return;
+  const verEl = card.querySelector("[data-version]");
+  verEl.dataset.v = rel.tag_name.replace(/^.*?v(?=\d)/, "");
+  verEl.dataset.date = (rel.published_at || "").slice(0, 10);
+  card.querySelectorAll(".dl a[data-match]").forEach(a => {
+    const re = new RegExp(a.dataset.match, "i");
+    const asset = (rel.assets || []).find(x => re.test(x.name));
+    if (!asset) return;
+    a.href = asset.browser_download_url;
+    let s = a.querySelector("small");
+    if (!s) { s = document.createElement("small"); a.appendChild(s); }
+    s.textContent = mb(asset.size);
+  });
+}
+async function update() {
+  try {
+    const r = await fetch("https://api.github.com/repos/Quantum-Billing-Company/public/releases?per_page=100");
+    if (r.ok) {
+      const list = (await r.json()).filter(x => !x.draft && !x.prerelease);
+      document.querySelectorAll(".game[data-prefix]").forEach(card => {
+        const p = card.dataset.prefix + "-v";
+        apply(card, list.find(x => x.tag_name.startsWith(p)));
+      });
+    }
+  } catch (e) {}
+  for (const card of document.querySelectorAll(".game[data-latest]")) {
+    try {
+      const r = await fetch("https://api.github.com/repos/" + card.dataset.latest + "/releases/latest");
+      if (r.ok) apply(card, await r.json());
+    } catch (e) {}
+  }
+  render();
+}
+update();
+</script>
+</body>
+</html>
