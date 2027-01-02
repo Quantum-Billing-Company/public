@@ -264,19 +264,19 @@ const T = {
   brand: ['Quantum STT', 'Quantum STT'],
   nav_features: ['Features', 'المزايا'], nav_how: ['How it works', 'طريقة الاستخدام'], nav_download: ['Download', 'التحميل'], nav_faq: ['FAQ', 'أسئلة شائعة'], nav_qb: ['Quantum Billing', 'كوانتم بيلنج'],
   pill: ['Free · Android · Works offline', 'مجاني · أندرويد · يعمل دون إنترنت'],
-  h1: ['Talk, and it types. In WhatsApp and every app.', 'تكلّم، وهو يكتب. في واتساب وكل التطبيقات.'],
-  lead: ['A voice keyboard that writes what you say as soon as you pause. It also turns voice notes into text and works as your phone\'s voice input. Everything runs on the phone, so your voice never leaves it.',
-         'لوحة مفاتيح صوتية تكتب ما تقوله بمجرد أن تتوقف قليلاً. وتحوّل الرسائل الصوتية إلى نص، وتعمل كإدخال صوتي لجوالك. كل شيء يعمل على الجوال، فلا يغادره صوتك أبداً.'],
+  h1: ['Type or talk. One free keyboard for every app.', 'اكتب أو تكلّم. لوحة مفاتيح مجانية واحدة لكل التطبيقات.'],
+  lead: ['A full keyboard in Arabic, English and 7 more languages, with word suggestions, clipboard history, canned replies, emoji and a signature pad. Tap the mic and it keeps listening while it writes, so no word is lost. Everything runs on the phone, so your voice and your typing never leave it.',
+         'لوحة مفاتيح كاملة بالعربية والإنجليزية و7 لغات أخرى، مع اقتراح الكلمات وسجل الحافظة والردود الجاهزة والرموز التعبيرية ولوحة للتوقيع. اضغط الميكروفون فيواصل الاستماع وهو يكتب، فلا تضيع أي كلمة. كل شيء يعمل على الجوال، فلا يغادره صوتك ولا ما تكتبه.'],
   btn_apk: ['Download for Android', 'تحميل لأندرويد'], btn_more: ['See what it does', 'تعرّف على المزايا'],
-  fact1: ['No internet needed', 'لا يحتاج إلى إنترنت'], fact2: ['Arabic, English and 12 more', 'العربية والإنجليزية و12 لغة أخرى'], fact3: ['Free, no ads, no account', 'مجاني، بلا إعلانات ولا حساب'], fact4: ['Your voice stays on your phone', 'صوتك يبقى على جوالك'],
-  feat_h: ['Three ways to use your voice', 'ثلاث طرق لاستخدام صوتك'],
-  feat_sub: ['One speech engine on your phone, ready wherever you type.', 'محرك كلام واحد على جوالك، جاهز أينما تكتب.'],
+  fact1: ['No internet needed', 'لا يحتاج إلى إنترنت'], fact2: ['Talk in 14 languages, type in 9', 'تكلّم بـ14 لغة واكتب بـ9 لغات'], fact3: ['Free, no ads, no account', 'مجاني، بلا إعلانات ولا حساب'], fact4: ['Your voice stays on your phone', 'صوتك يبقى على جوالك'],
+  feat_h: ['Type, talk and more', 'اكتب وتكلّم والمزيد'],
+  feat_sub: ['One keyboard and one speech engine on your phone, ready wherever you type.', 'لوحة مفاتيح واحدة ومحرك كلام واحد على جوالك، جاهزان أينما تكتب.'],
   phone_h: ['See it on the phone', 'شاهده على الجوال'],
   phone_sub: ['Click a picture to enlarge it.', 'اضغط على أي صورة لتكبيرها.'],
   how_h: ['Ready in three steps', 'جاهز في ثلاث خطوات'],
   how_1: ['Install the app and download the speech model once (about 675 MB, Wi-Fi is best).', 'ثبّت التطبيق ونزّل نموذج الكلام مرة واحدة (حوالي 675 ميجابايت، ويُفضّل Wi-Fi).'],
   how_2: ['Allow the microphone and turn on the Quantum STT keyboard. The app walks you through it.', 'اسمح بالميكروفون وفعّل لوحة مفاتيح Quantum STT. التطبيق يرشدك خطوة بخطوة.'],
-  how_3: ['In any chat, switch to the voice keyboard, tap the mic and talk. Each sentence appears when you pause.', 'في أي محادثة، انتقل إلى لوحة المفاتيح الصوتية، واضغط الميكروفون وتكلّم. تظهر كل جملة حين تتوقف.'],
+  how_3: ['Type as usual, or tap the mic and talk. Keep talking: each sentence appears when you pause, and the mic never stops listening.', 'اكتب كالمعتاد، أو اضغط الميكروفون وتكلّم. واصل الكلام: تظهر كل جملة حين تتوقف، ولا يتوقف الميكروفون عن الاستماع.'],
   how_4: ['For a voice note, long-press it in WhatsApp, tap Share and pick Quantum STT.', 'للرسالة الصوتية، اضغط عليها مطولاً في واتساب، ثم مشاركة، واختر Quantum STT.'],
   eng_h: ['A full speech engine inside your phone', 'محرك كلام كامل داخل جوالك'],
   eng_sub: ['Quantum STT runs Cohere Transcribe 2.0 Nano, an open speech recognition model, directly on the phone\'s processor. It detects the language by itself, handles Arabic and English in the same conversation, adds punctuation, and can leave out filler words like "uh".',
@@ -301,8 +301,18 @@ const T = {
   foot_privacy: ['Privacy policy', 'سياسة الخصوصية'], lb_full: ['Open full size', 'فتح بالحجم الكامل'],
 };
 const FEATURES = [
-  ['#4F46E5', 'Voice keyboard for every app', 'Switch to the voice keyboard in WhatsApp, Telegram, Gmail or any text box, tap the mic and talk. Each sentence is typed as soon as you pause, while you keep talking. Undo, space, delete and enter are one tap away.',
-              'لوحة مفاتيح صوتية لكل التطبيقات', 'انتقل إلى لوحة المفاتيح الصوتية في واتساب أو تيليجرام أو Gmail أو أي خانة نص، واضغط الميكروفون وتكلّم. تُكتب كل جملة بمجرد أن تتوقف، وأنت تواصل الكلام. والتراجع والمسافة والحذف والإدخال بلمسة واحدة.'],
+  ['#4F46E5', 'A full keyboard, with your voice built in', 'Letters for Arabic, English, French, Spanish, German, Italian, Portuguese, Dutch and Polish, with long-press accents and digits. Switch language with the globe key or a swipe on the space bar. Tap the mic to talk in the same keyboard.',
+              'لوحة مفاتيح كاملة وصوتك بداخلها', 'حروف للعربية والإنجليزية والفرنسية والإسبانية والألمانية والإيطالية والبرتغالية والهولندية والبولندية، مع الحركات والأرقام بالضغط المطوّل. بدّل اللغة بمفتاح الكرة الأرضية أو بالسحب على مفتاح المسافة. واضغط الميكروفون لتتكلم من اللوحة نفسها.'],
+  ['#0D9488', 'Nonstop listening', 'The mic keeps listening while your words are typed, on separate threads, so nothing you say is lost. Long speech with no pause is split carefully and joined again without repeating words.',
+              'استماع دون انقطاع', 'يواصل الميكروفون الاستماع بينما تُكتب كلماتك، في مسارات منفصلة، فلا يضيع شيء مما تقوله. والكلام الطويل دون توقف يُقسَّم بعناية ثم يُجمع من جديد دون تكرار الكلمات.'],
+  ['#EA580C', 'Word suggestions that learn you', 'Finish words and get the next one with a small language model on the phone, for each language. It learns the words you type, on your phone only, never in password fields. No autocorrect surprises: nothing changes unless you tap it.',
+              'اقتراح كلمات يتعلّم أسلوبك', 'أكمل الكلمات واحصل على الكلمة التالية بنموذج لغوي صغير على الجوال لكل لغة. ويتعلم الكلمات التي تكتبها على جوالك فقط، ولا يتعلم أبداً من حقول كلمات المرور. ولا تصحيح تلقائي مفاجئ: لا يتغير شيء إلا إذا ضغطت عليه.'],
+  ['#9333EA', 'Clipboard, canned replies, emoji', 'Your last 100 copied texts in a grid, tap to paste. Save replies you send often and type them with one tap. A full emoji panel with recents.',
+              'الحافظة والردود الجاهزة والرموز', 'آخر 100 نص نسخته في شبكة، اضغط للصق. احفظ الردود التي ترسلها كثيراً واكتبها بلمسة. ولوحة رموز تعبيرية كاملة مع الأخيرة.'],
+  ['#0284C7', 'Signature and drawing pads', 'Sign or draw with your finger; lines are smoothed as you go. The picture goes straight into WhatsApp and other apps that take images, or through the share menu.',
+              'لوحة التوقيع والرسم', 'وقّع أو ارسم بإصبعك، وتُنعَّم الخطوط أثناء الرسم. وتذهب الصورة مباشرة إلى واتساب والتطبيقات التي تقبل الصور، أو عبر قائمة المشاركة.'],
+  ['#D4A017', 'Make it yours', 'Light, dark or same as the phone. 10 color looks or your own colors, 10 key fonts, letter size and color, and key height.',
+              'اجعلها على ذوقك', 'فاتح أو داكن أو مثل الجوال. 10 أشكال ألوان أو ألوانك الخاصة، و10 خطوط للمفاتيح، وحجم الحروف ولونها، وارتفاع المفاتيح.'],
   ['#F2B33D', 'Voice notes to text', 'Got a long voice note? Long-press it in WhatsApp, tap Share and pick Quantum STT. Read it in seconds, then copy or share the text. Works with any audio or video file too.',
               'الرسائل الصوتية إلى نص', 'وصلتك رسالة صوتية طويلة؟ اضغط عليها مطولاً في واتساب، ثم مشاركة، واختر Quantum STT. اقرأها في ثوانٍ، ثم انسخ النص أو شاركه. ويعمل مع أي ملف صوت أو فيديو أيضاً.'],
   ['#312E81', 'Your phone\'s voice input', 'Quantum STT can be the phone\'s speech recognizer, so apps with a mic button that use Android\'s voice input write with it too, offline.',
@@ -316,6 +326,8 @@ const FEATURES = [
 ];
 const LANGS = [['ar','العربية','Arabic'],['en','English','English'],['fr','Français','French'],['de','Deutsch','German'],['es','Español','Spanish'],['it','Italiano','Italian'],['pt','Português','Portuguese'],['nl','Nederlands','Dutch'],['pl','Polski','Polish'],['el','Ελληνικά','Greek'],['ja','日本語','Japanese'],['ko','한국어','Korean'],['zh','中文','Chinese'],['vi','Tiếng Việt','Vietnamese']];
 const FAQ = [
+  ['Does it learn what I type? Where is it kept?', 'It learns the words you type to suggest them, and keeps your last 100 copied texts. Both stay in the app on your phone and are never sent anywhere. Each has a switch and a clear button in the keyboard settings. It never learns from password fields or private tabs, and never keeps clips Android marks as private.',
+   'هل يتعلم ما أكتبه؟ وأين يُحفظ؟', 'يتعلم الكلمات التي تكتبها ليقترحها، ويحفظ آخر 100 نص نسخته. ويبقى كلاهما داخل التطبيق على جوالك ولا يُرسل إلى أي مكان. ولكل منهما مفتاح تشغيل وزر مسح في إعدادات لوحة المفاتيح. ولا يتعلم أبداً من حقول كلمات المرور أو التبويبات الخاصة، ولا يحفظ ما يعدّه أندرويد خاصاً.'],
   ['Is it really free?', 'Yes. Every feature is free, with no ads and no account. Quantum STT is a gift from Quantum Billing.',
    'هل هو مجاني فعلاً؟', 'نعم. كل المزايا مجانية، بلا إعلانات ولا حساب. Quantum STT هدية من كوانتم بيلنج.'],
   ['Does it need the internet?', 'Only once, to download the speech model (about 675 MB). After that it works in airplane mode.',
@@ -330,8 +342,16 @@ const FAQ = [
    'هل يعمل على آيفون؟', 'ليس بعد. لا تسمح Apple للوحات المفاتيح باستخدام الميكروفون، لذلك لوحة المفاتيح الصوتية لأندرويد فقط.'],
 ];
 const SHOTS = [
+  ['keyboard', 'Typing with word suggestions', 'الكتابة مع اقتراح الكلمات'],
+  ['keyboard-voice', 'Voice typing in the same keyboard', 'الكتابة بالصوت في اللوحة نفسها'],
+  ['clipboard', 'Clipboard history', 'سجل الحافظة'],
+  ['canned', 'Canned replies', 'الردود الجاهزة'],
+  ['emoji', 'Emoji', 'الرموز التعبيرية'],
+  ['signature', 'Signature pad', 'لوحة التوقيع'],
+  ['drawing', 'Drawing pad', 'لوحة الرسم'],
+  ['keyboard-dark', 'Dark look, gold colors', 'شكل داكن بألوان ذهبية'],
+  ['keyboard-settings', 'Colors, fonts and typing settings', 'الألوان والخطوط وإعدادات الكتابة'],
   ['home', 'Setup in three steps', 'الإعداد في ثلاث خطوات'],
-  ['keyboard', 'The voice keyboard', 'لوحة المفاتيح الصوتية'],
   ['voice-note', 'A voice note as text', 'رسالة صوتية كنص'],
   ['voice-input', 'Voice input for other apps', 'الإدخال الصوتي للتطبيقات الأخرى'],
   ['about', 'Made by Quantum Billing', 'من صنع كوانتم بيلنج'],
@@ -370,7 +390,7 @@ function setLang(l, remember) {
     el('div', { className: 'feature' }, el('h3', { textContent: g[1], dir: 'auto' }), el('p', { textContent: ar ? g[0].toUpperCase() : g[2] }))));
   document.getElementById('faq-list').replaceChildren(...FAQ.map(q =>
     el('details', {}, el('summary', { textContent: q[ar ? 2 : 0] }), el('p', { textContent: q[ar ? 3 : 1] }))));
-  document.getElementById('hero-shot').replaceChildren(AVAIL.includes(l + '-keyboard') ? shot('screenshots/', l + '-keyboard', ar ? 'لوحة المفاتيح الصوتية' : 'The voice keyboard') : demo(ar));
+  document.getElementById('hero-shot').replaceChildren(AVAIL.includes(l + '-keyboard') ? shot('screenshots/', l + '-keyboard', ar ? 'لوحة مفاتيح Quantum STT' : 'The Quantum STT keyboard') : demo(ar));
   document.getElementById('screens').hidden = !AVAIL.some(a => a.startsWith(l + '-'));
   setTab(l);
   if (remember) { try { localStorage.setItem('qstt_lang', l); } catch (e) {} history.replaceState(null, '', '?lang=' + l + location.hash); }
@@ -423,7 +443,7 @@ lb.addEventListener('touchend', e => {
 });
 
 
-const AVAIL = ["ar-about", "ar-home", "ar-keyboard", "ar-voice-input", "ar-voice-note", "en-about", "en-home", "en-keyboard", "en-voice-input", "en-voice-note"];
+const AVAIL = ["ar-about", "ar-canned", "ar-clipboard", "ar-drawing", "ar-emoji", "ar-home", "ar-keyboard-dark", "ar-keyboard-settings", "ar-keyboard-voice", "ar-keyboard", "ar-signature", "ar-voice-input", "ar-voice-note", "en-about", "en-canned", "en-clipboard", "en-drawing", "en-emoji", "en-home", "en-keyboard-dark", "en-keyboard-settings", "en-keyboard-voice", "en-keyboard", "en-signature", "en-voice-input", "en-voice-note"];
 {
   const q = new URLSearchParams(location.search).get('lang');
   let saved = null; try { saved = localStorage.getItem('qstt_lang'); } catch (e) {}
